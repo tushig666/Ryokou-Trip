@@ -1,3 +1,5 @@
+'use client';
+
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { PackageCard } from '@/components/package-card';
@@ -33,6 +35,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { useLanguage } from './language-context';
 
 const exampleFlights = [
   {
@@ -105,6 +108,7 @@ const exampleHotels = [
 ];
 
 export default function Home() {
+  const { t } = useLanguage();
   const packages = getPackages();
   const heroImage = PlaceHolderImages.find((p) => p.id === 'main-hero');
 
@@ -126,7 +130,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-black/50" />
           <div className="relative z-10 mx-auto max-w-4xl p-4">
             <h1 className="font-headline text-4xl font-bold !leading-tight tracking-tighter md:text-6xl lg:text-7xl">
-              Unforgettable Journeys, Crafted for You
+              {t('Unforgettable Journeys, Crafted for You')}
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-lg text-white/80">
               Discover bespoke travel experiences that transcend the ordinary.
@@ -146,7 +150,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="recommendations" className="bg-background py-16 md:py-24">
+        <section id="recommendations" className="py-16 md:py-24">
           <div className="container max-w-4xl">
             <RecommendationTool />
           </div>
@@ -157,13 +161,13 @@ export default function Home() {
             <Tabs defaultValue="packages" className="w-full">
               <TabsList className="grid w-full grid-cols-3 md:mx-auto md:w-1/2">
                 <TabsTrigger value="packages" id="packages">
-                  <Briefcase className="mr-2" /> Packages
+                  <Briefcase className="mr-2" /> {t('Packages')}
                 </TabsTrigger>
                 <TabsTrigger value="flights" id="flights">
-                  <Plane className="mr-2" /> Flights
+                  <Plane className="mr-2" /> {t('Flights')}
                 </TabsTrigger>
                 <TabsTrigger value="hotels" id="hotels">
-                  <BedDouble className="mr-2" /> Hotels
+                  <BedDouble className="mr-2" /> {t('Hotels')}
                 </TabsTrigger>
               </TabsList>
               <TabsContent value="packages">

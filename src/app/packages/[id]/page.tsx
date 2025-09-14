@@ -1,3 +1,5 @@
+'use client';
+
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import { getPackageById } from '@/lib/data';
@@ -13,8 +15,15 @@ import {
 } from '@/components/ui/accordion';
 import { CheckCircle2, XCircle } from 'lucide-react';
 import { FastFacts } from '@/components/fast-facts';
+import { useLanguage } from '@/app/language-context';
 
-export default function PackagePage({ params }: { params: { id: string } }) {
+interface PackagePageProps {
+  params: { id: string };
+}
+
+export default function PackagePage({
+  params,
+}: PackagePageProps) {
   const pkg = getPackageById(params.id);
 
   if (!pkg) {

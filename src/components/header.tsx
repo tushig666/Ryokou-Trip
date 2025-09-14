@@ -19,31 +19,33 @@ import {
 import { Globe, Menu } from 'lucide-react';
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
-
-const navLinks = [
-  { href: '/#packages', label: 'Packages' },
-  { href: '/#flights', label: 'Flights' },
-  { href: '/#hotels', label: 'Hotels' },
-  { href: '/#recommendations', label: 'Recommendations' },
-];
+import { type TranslationKey } from '@/lib/translations';
+import { useLanguage, type LanguageOption } from '@/app/language-context';
 
 const languages = [
   { code: 'en', name: 'English' },
   { code: 'ja', name: 'Japanese' },
   { code: 'mn', name: 'Mongolian' },
   { code: 'zh', name: 'Chinese' },
-];
+] as const;
 
 export function Header() {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
-  const [selectedLanguage, setSelectedLanguage] = useState(languages[0]);
   const { toast } = useToast();
+  const { t, setLanguage } = useLanguage();
 
-  const handleLanguageChange = (language: { code: string; name: string }) => {
-    setSelectedLanguage(language);
+  const navLinks: { href: string, labelKey: TranslationKey }[] = [
+    { href: '/#packages', labelKey: 'Packages' },
+    { href: '/#flights', labelKey: 'Flights' },
+    { href: '/#hotels', labelKey: 'Hotels' },
+    { href: '/#recommendations', labelKey: 'Recommendations' },
+  ];
+
+  const handleLanguageChange = (lang: LanguageOption) => {
+    setLanguage(lang.code);
     toast({
       title: 'Language Changed',
-      description: `Language set to ${language.name}.`,
+      description: `Language set to ${lang.name}.`,
     });
   };
 
@@ -64,7 +66,7 @@ export function Header() {
                 href={link.href}
                 className="text-foreground/60 transition-colors hover:text-foreground/80"
               >
-                {link.label}
+                {t(link.labelKey)}
               </Link>
             ))}
           </nav>
@@ -100,18 +102,18 @@ export function Header() {
                           className="text-foreground/80 transition-colors hover:text-foreground"
                           onClick={() => setIsSheetOpen(false)}
                         >
-                          {link.label}
+                          {t(link.labelKey)}
                         </Link>
                       </SheetClose>
                     ))}
                   </nav>
                   <div className="mt-8 flex flex-col gap-4">
-                    <Button variant="ghost">Sign In</Button>
+                    <Button variant="ghost">{t('Sign In')}</Button>
                     <Button
                       variant="outline"
                       className="border-accent text-accent hover:bg-accent hover:text-accent-foreground"
                     >
-                      Contact Us
+                      {t('Contact Us')}
                     </Button>
                   </div>
                 </div>
@@ -139,12 +141,12 @@ export function Header() {
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
-            <Button variant="ghost">Sign In</Button>
+            <Button variant="ghost">{t('Sign In')}</Button>
             <Button
               variant="outline"
               className="border-accent text-accent hover:bg-accent hover:text-accent-foreground"
             >
-              Contact Us
+              {t('Contact Us')}
             </Button>
           </div>
         </div>
