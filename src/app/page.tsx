@@ -67,6 +67,7 @@ const exampleFlights = [
 
 const exampleHotels = [
   {
+    id: 'ritz-kyoto',
     name: 'The Ritz-Carlton, Kyoto',
     location: 'Kyoto, Japan',
     price: 950,
@@ -75,6 +76,7 @@ const exampleHotels = [
     food: 'Breakfast Included',
   },
   {
+    id: 'sirenuse-positano',
     name: 'Le Sirenuse, Positano',
     location: 'Amalfi Coast, Italy',
     price: 1800,
@@ -83,6 +85,7 @@ const exampleHotels = [
     food: 'Gourmet Breakfast',
   },
   {
+    id: 'canaves-oia',
     name: 'Canaves Oia Suites',
     location: 'Santorini, Greece',
     price: 1200,
@@ -91,6 +94,7 @@ const exampleHotels = [
     food: 'Champagne Breakfast',
   },
   {
+    id: 'zen-tokyo',
     name: 'Hotel Zen, Tokyo',
     location: 'Tokyo, Japan',
     price: 450,
@@ -241,59 +245,79 @@ export default function Home() {
                     From luxury suites to charming boutique hotels, find the
                     perfect accommodation for your trip.
                   </p>
-                  <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-                    {exampleHotels.map((hotel, index) => (
-                      <Card
-                        key={index}
-                        className="transition-all duration-300 hover:shadow-lg"
-                      >
-                        <CardHeader>
-                          <div className="flex items-start justify-between">
-                            <div>
-                              <CardTitle className="font-headline text-xl">
-                                {hotel.name}
-                              </CardTitle>
-                              <CardDescription>{hotel.location}</CardDescription>
+                  <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                    {exampleHotels.map((hotel) => {
+                      const image = PlaceHolderImages.find(
+                        (img) => img.id === hotel.id
+                      );
+                      return (
+                        <Card
+                          key={hotel.id}
+                          className="group flex h-full flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
+                        >
+                          <CardHeader className="p-0">
+                            {image && (
+                              <div className="relative aspect-[4/3]">
+                                <Image
+                                  src={image.imageUrl}
+                                  alt={image.description}
+                                  fill
+                                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                                  data-ai-hint={image.imageHint}
+                                />
+                              </div>
+                            )}
+                          </CardHeader>
+                          <CardContent className="flex-1 p-6">
+                            <div className="flex items-start justify-between">
+                              <div>
+                                <CardTitle className="font-headline text-xl">
+                                  {hotel.name}
+                                </CardTitle>
+                                <CardDescription>
+                                  {hotel.location}
+                                </CardDescription>
+                              </div>
+                              <div className="flex items-center gap-1">
+                                <Star className="h-4 w-4 text-yellow-400" />
+                                <span className="font-bold">
+                                  {hotel.rating}
+                                </span>
+                              </div>
                             </div>
-                            <div className="flex items-center gap-1">
-                              <Star className="h-4 w-4 text-yellow-400" />
-                              <span className="font-bold">{hotel.rating}</span>
+                            <div className="my-4 flex justify-between rounded-lg border p-4 text-sm">
+                              <div>
+                                <p className="font-semibold">Guests</p>
+                                <p className="text-muted-foreground">
+                                  {hotel.guests}
+                                </p>
+                              </div>
+                              <div>
+                                <p className="font-semibold">Food</p>
+                                <p className="text-muted-foreground">
+                                  {hotel.food}
+                                </p>
+                              </div>
                             </div>
-                          </div>
-                        </CardHeader>
-                        <CardContent className="space-y-4 text-sm">
-                          <div className="flex justify-between rounded-lg border p-4">
-                            <div>
-                              <p className="font-semibold">Guests</p>
-                              <p className="text-muted-foreground">
-                                {hotel.guests}
-                              </p>
-                            </div>
-                            <div>
-                              <p className="font-semibold">Food</p>
-                              <p className="text-muted-foreground">
-                                {hotel.food}
-                              </p>
-                            </div>
-                          </div>
 
-                          <div className="text-right">
-                            <p className="text-muted-foreground">From</p>
-                            <p className="font-headline text-2xl font-bold">
-                              ${hotel.price}
-                              <span className="text-base font-normal">
-                                /night
-                              </span>
-                            </p>
-                          </div>
-                        </CardContent>
-                        <CardFooter>
-                          <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
-                            Book Hotel
-                          </Button>
-                        </CardFooter>
-                      </Card>
-                    ))}
+                            <div className="text-right">
+                              <p className="text-muted-foreground">From</p>
+                              <p className="font-headline text-2xl font-bold">
+                                ${hotel.price}
+                                <span className="text-base font-normal">
+                                  /night
+                                </span>
+                              </p>
+                            </div>
+                          </CardContent>
+                          <CardFooter className="p-6 pt-0">
+                            <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+                              Book Hotel
+                            </Button>
+                          </CardFooter>
+                        </Card>
+                      );
+                    })}
                   </div>
                 </div>
               </TabsContent>

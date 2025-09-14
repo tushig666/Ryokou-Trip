@@ -1,3 +1,4 @@
+
 {
   "placeholderImages": [
     {
@@ -23,6 +24,30 @@
       "description": "The classic white and blue buildings of Santorini overlooking the Aegean Sea.",
       "imageUrl": "https://picsum.photos/seed/santorini-hero/1200/800",
       "imageHint": "greece island"
+    },
+    {
+      "id": "ritz-kyoto",
+      "description": "A luxurious hotel room with a view of a Japanese garden.",
+      "imageUrl": "https://picsum.photos/seed/ritz-kyoto/800/600",
+      "imageHint": "luxury hotel"
+    },
+    {
+      "id": "sirenuse-positano",
+      "description": "A beautiful hotel exterior with flowers on the Amalfi Coast.",
+      "imageUrl": "https://picsum.photos/seed/sirenuse-positano/800/600",
+      "imageHint": "boutique hotel"
+    },
+    {
+      "id": "canaves-oia",
+      "description": "A stunning white hotel with a pool overlooking the sea in Santorini.",
+      "imageUrl": "https://picsum.photos/seed/canaves-oia/800/600",
+      "imageHint": "infinity pool"
+    },
+    {
+      "id": "zen-tokyo",
+      "description": "A modern and minimalist hotel room in Tokyo.",
+      "imageUrl": "https://picsum.photos/seed/zen-tokyo/800/600",
+      "imageHint": "modern hotel"
     }
   ]
 }
