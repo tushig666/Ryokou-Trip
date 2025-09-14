@@ -14,6 +14,7 @@ import {
   signInWithPopup,
   signOut,
   type User,
+  type AuthError,
 } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { useToast } from '@/hooks/use-toast';
@@ -50,6 +51,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         description: 'You have successfully signed in.',
       });
     } catch (error) {
+      const authError = error as AuthError;
+      // Don't show an error toast if the user closed the popup
+      if (authError.code === 'auth/popup-closed-by-user') {
+        return;
+      }
       console.error('Error signing in with Google: ', error);
       toast({
         variant: 'destructive',
