@@ -1,20 +1,37 @@
 
 'use server';
 
-import { db } from '@/lib/firebase';
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { initializeApp, getApps, cert } from 'firebase-admin/app';
+import { getFirestore } from 'firebase-admin/firestore';
+import type { Firestore } from 'firebase-admin/firestore';
+import type { ContactMessage } from '@/types/contact';
 
-type ContactMessage = {
-  name: string;
-  email: string;
-  message: string;
-};
+let db: Firestore | null = null;
+
+function getDb() {
+  if (!db) {
+    // Initialize Firebase Admin for server-side operations
+    const apps = getApps();
+    if (!apps.length) {
+      initializeApp({
+        credential: cert({
+          projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+          clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
+          privateKey: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n'),
+        }),
+      });
+    }
+    db = getFirestore();
+  }
+  return db;
+}
 
 export async function saveContactMessage(message: ContactMessage) {
   try {
-    const docRef = await addDoc(collection(db, 'contacts'), {
+    const firestore = getDb();
+    const docRef = await firestore.collection('contacts').add({
       ...message,
-      createdAt: serverTimestamp(),
+      createdAt: new Date(),
     });
     return docRef.id;
   } catch (e) {
