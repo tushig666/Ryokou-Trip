@@ -18,6 +18,7 @@ import {
 import { CheckCircle2, XCircle } from 'lucide-react';
 import { FastFacts } from '@/components/fast-facts';
 import { useLanguage } from '@/app/language-context';
+import { use } from 'react';
 
 interface PackagePageProps {
   params: { id: string };
@@ -27,7 +28,8 @@ export default function PackagePage({
   params,
 }: PackagePageProps) {
   const { t } = useLanguage();
-  const pkg = getPackageById(t, params.id);
+  const resolvedParams = use(params);
+  const pkg = getPackageById(t, resolvedParams.id);
 
   if (!pkg) {
     notFound();
