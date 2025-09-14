@@ -1,6 +1,7 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState, useEffect } from 'react';
+import { useFormStatus } from 'react-dom';
 import { getAiRecommendations } from '@/app/actions';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -13,7 +14,6 @@ import {
   CardTitle,
 } from './ui/card';
 import { WandSparkles } from 'lucide-react';
-import { useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 
 const initialState = {
@@ -36,7 +36,7 @@ function SubmitButton() {
 }
 
 export function RecommendationTool() {
-  const [state, formAction] = useFormState(getAiRecommendations, initialState);
+  const [state, formAction] = useActionState(getAiRecommendations, initialState);
   const { toast } = useToast();
 
   useEffect(() => {
