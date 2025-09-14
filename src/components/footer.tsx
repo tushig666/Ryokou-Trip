@@ -3,6 +3,7 @@
 
 import { useLanguage } from '@/app/language-context';
 import { Logo } from './icons';
+import Link from 'next/link';
 
 export function Footer() {
   const { t } = useLanguage();
@@ -23,14 +24,14 @@ export function Footer() {
             <h4 className="font-headline font-semibold">{t('Explore')}</h4>
             <ul className="mt-4 space-y-2 text-muted-foreground">
               <li>
-                <a href="/#packages" className="hover:text-foreground">
+                <Link href="/#packages" className="hover:text-foreground">
                   {t('Destinations')}
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="hover:text-foreground">
+                <Link href="/about" className="hover:text-foreground">
                   {t('About Us')}
-                </a>
+                </Link>
               </li>
               <li>
                 <a href="#" className="hover:text-foreground">
