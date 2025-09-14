@@ -4,6 +4,13 @@ export type ItineraryItem = {
   description: string;
 };
 
+export type FastFacts = {
+  country: string;
+  language: string;
+  currency: string;
+  bestTime: string;
+};
+
 export type Package = {
   id: string;
   name: string;
@@ -17,4 +24,5 @@ export type Package = {
   inclusions: string[];
   exclusions: string[];
   tags: string[];
+  fastFacts: FastFacts;
 };

@@ -11,6 +11,12 @@ const packages: Package[] = [
       'Immerse yourself in the ancient culture and serene beauty of Kyoto. This journey takes you through tranquil zen gardens, magnificent temples, and the historic Gion district. Experience the heart of old Japan with a modern touch of luxury.',
     heroImage: 'kyoto-hero',
     galleryImages: ['kyoto-1', 'kyoto-2', 'kyoto-3'],
+    fastFacts: {
+      country: 'Japan',
+      language: 'Japanese',
+      currency: 'Japanese Yen (JPY)',
+      bestTime: 'Mar-May, Sep-Nov',
+    },
     itinerary: [
       {
         day: 1,
@@ -46,7 +52,7 @@ const packages: Package[] = [
         day: 6,
         title: 'Gion District & Geisha Culture',
         description:
-          'Explore the historic Gion district, Kyoto\'s famous geisha district. Enjoy a traditional tea ceremony and perhaps catch a glimpse of a geiko or maiko. Farewell dinner with a cultural performance.',
+          "Explore the historic Gion district, Kyoto's famous geisha district. Enjoy a traditional tea ceremony and perhaps catch a glimpse of a geiko or maiko. Farewell dinner with a cultural performance.",
       },
       {
         day: 7,
@@ -81,6 +87,12 @@ const packages: Package[] = [
       'Live the "dolce vita" on the breathtaking Amalfi Coast. This romantic getaway features cliffside villages, azure waters, and world-class Italian cuisine. From the glamour of Positano to the history of Pompeii, experience the best of Southern Italy.',
     heroImage: 'amalfi-hero',
     galleryImages: ['amalfi-1', 'amalfi-2', 'amalfi-3'],
+    fastFacts: {
+      country: 'Italy',
+      language: 'Italian',
+      currency: 'Euro (EUR)',
+      bestTime: 'Apr-Jun, Sep-Oct',
+    },
     itinerary: [
       {
         day: 1,
@@ -116,7 +128,7 @@ const packages: Package[] = [
         day: 6,
         title: 'Cooking Class & Limoncello',
         description:
-          'Learn the secrets of Italian cuisine with a hands-on cooking class. You\'ll also learn how to make the region\'s famous Limoncello liqueur.',
+          "Learn the secrets of Italian cuisine with a hands-on cooking class. You'll also learn how to make the region's famous Limoncello liqueur.",
       },
       {
         day: 7,
@@ -155,9 +167,15 @@ const packages: Package[] = [
     price: 3800,
     duration: '6 Days',
     description:
-      'Witness the world\'s most famous sunsets on the volcanic island of Santorini. Stay in a luxurious cliffside villa, sail the caldera on a private catamaran, and explore ancient ruins. This is the ultimate Greek island escape.',
+      "Witness the world's most famous sunsets on the volcanic island of Santorini. Stay in a luxurious cliffside villa, sail the caldera on a private catamaran, and explore ancient ruins. This is the ultimate Greek island escape.",
     heroImage: 'santorini-hero',
     galleryImages: ['santorini-1', 'santorini-2', 'santorini-3'],
+    fastFacts: {
+      country: 'Greece',
+      language: 'Greek',
+      currency: 'Euro (EUR)',
+      bestTime: 'Apr-Jun, Sep-Oct',
+    },
     itinerary: [
       {
         day: 1,
@@ -175,7 +193,7 @@ const packages: Package[] = [
         day: 3,
         title: 'Caldera Catamaran Cruise',
         description:
-          'Embark on a private catamaran cruise around the caldera. You\'ll sail past the volcano, swim in hot springs, snorkel in crystal-clear waters, and enjoy a delicious BBQ lunch on board.',
+          "Embark on a private catamaran cruise around the caldera. You'll sail past the volcano, swim in hot springs, snorkel in crystal-clear waters, and enjoy a delicious BBQ lunch on board.",
       },
       {
         day: 4,

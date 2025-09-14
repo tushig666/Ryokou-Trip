@@ -12,6 +12,7 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 import { CheckCircle2, XCircle } from 'lucide-react';
+import { FastFacts } from '@/components/fast-facts';
 
 export default function PackagePage({ params }: { params: { id: string } }) {
   const pkg = getPackageById(params.id);
@@ -46,9 +47,9 @@ export default function PackagePage({ params }: { params: { id: string } }) {
           </div>
         </section>
 
-        <div className="container mx-auto max-w-5xl py-12 md:py-20">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
-            <div className="space-y-12 lg:col-span-2">
+        <div className="container mx-auto max-w-7xl py-12 md:py-20">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+            <div className="space-y-12 lg:col-span-8">
               <section>
                 <h2 className="mb-4 font-headline text-3xl font-bold">
                   About this journey
@@ -105,9 +106,10 @@ export default function PackagePage({ params }: { params: { id: string } }) {
                 </div>
               </section>
             </div>
-            <aside className="lg:col-span-1">
-              <div className="sticky top-24">
+            <aside className="lg:col-span-4">
+              <div className="sticky top-24 space-y-8">
                 <BookingPanel packageData={pkg} />
+                <FastFacts facts={pkg.fastFacts} />
               </div>
             </aside>
           </div>
