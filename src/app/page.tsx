@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { Header } from '@/components/header';
@@ -123,7 +124,7 @@ const exampleHotels: {
 
 export default function Home() {
   const { t } = useLanguage();
-  const packages = getPackages();
+  const packages = getPackages(t);
   const heroImage = PlaceHolderImages.find((p) => p.id === 'main-hero');
 
   return (
@@ -343,5 +344,3 @@ export default function Home() {
     </div>
   );
 }
-
-    

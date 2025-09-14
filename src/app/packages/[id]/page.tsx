@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { notFound } from 'next/navigation';
@@ -26,7 +27,7 @@ export default function PackagePage({
   params,
 }: PackagePageProps) {
   const { t } = useLanguage();
-  const pkg = getPackageById(params.id);
+  const pkg = getPackageById(t, params.id);
 
   if (!pkg) {
     notFound();

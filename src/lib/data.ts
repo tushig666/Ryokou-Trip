@@ -1,476 +1,338 @@
-import type { Package } from '@/types';
 
-const packages: Package[] = [
+import type { Package } from '@/types';
+import type { TranslationKey, translations } from './translations';
+
+type TranslationFunction = (key: TranslationKey) => string;
+
+const packagesData = [
   {
     id: 'kyoto-zen',
-    name: 'Kyoto Zen Gardens & Temples',
-    destination: 'Kyoto, Japan',
     price: 3200,
     duration: '7 Days',
-    description:
-      'Immerse yourself in the ancient culture and serene beauty of Kyoto. This journey takes you through tranquil zen gardens, magnificent temples, and the historic Gion district. Experience the heart of old Japan with a modern touch of luxury.',
     heroImage: 'kyoto-hero',
     galleryImages: ['kyoto-1', 'kyoto-2', 'kyoto-3'],
-    fastFacts: {
-      country: 'Japan',
-      language: 'Japanese',
-      currency: 'Japanese Yen (JPY)',
-      bestTime: 'Mar-May, Sep-Nov',
-    },
-    itinerary: [
-      {
-        day: 1,
-        title: 'Arrival in Kyoto',
-        description:
-          'Arrive at Kansai International Airport (KIX) and take a private transfer to your luxury hotel in central Kyoto. Settle in and enjoy a welcome dinner at a traditional Japanese restaurant.',
-      },
-      {
-        day: 2,
-        title: 'Temples of East Kyoto',
-        description:
-          'Visit the iconic Kiyomizu-dera Temple with its famous wooden stage. Stroll through the charming streets of Higashiyama District and end the day at Yasaka Shrine.',
-      },
-      {
-        day: 3,
-        title: 'Arashiyama Bamboo Grove',
-        description:
-          'Explore the ethereal Arashiyama Bamboo Grove. Visit the Tenryu-ji Temple, a UNESCO World Heritage site, and enjoy a relaxing boat ride on the Hozugawa River.',
-      },
-      {
-        day: 4,
-        title: 'Golden Pavilion & Zen Gardens',
-        description:
-          "Visit Kinkaku-ji (The Golden Pavilion), a stunning temple covered in gold leaf. Later, find your inner peace at the Ryōan-ji Temple's famous rock garden.",
-      },
-      {
-        day: 5,
-        title: 'Fushimi Inari & Sake Tasting',
-        description:
-          'Hike through the thousands of vibrant red torii gates at Fushimi Inari Shrine. In the afternoon, visit the Fushimi sake district for a tasting tour.',
-      },
-      {
-        day: 6,
-        title: 'Gion District & Geisha Culture',
-        description:
-          "Explore the historic Gion district, Kyoto's famous geisha district. Enjoy a traditional tea ceremony and perhaps catch a glimpse of a geiko or maiko. Farewell dinner with a cultural performance.",
-      },
-      {
-        day: 7,
-        title: 'Departure',
-        description:
-          'Enjoy a final Japanese breakfast before your private transfer to the airport for your departure.',
-      },
-    ],
-    inclusions: [
-      '6 nights in a luxury hotel',
-      'Private airport transfers',
-      'Daily breakfast and select meals',
-      'Private guided tours',
-      'All entrance fees',
-      'Traditional tea ceremony',
-    ],
-    exclusions: [
-      'International airfare',
-      'Travel insurance',
-      'Lunches and some dinners',
-      'Personal expenses',
-    ],
     tags: ['culture', 'history', 'zen', 'japan', 'temples'],
   },
   {
     id: 'amalfi-dreams',
-    name: 'Amalfi Coast Dream',
-    destination: 'Amalfi Coast, Italy',
     price: 4500,
     duration: '8 Days',
-    description:
-      'Live the "dolce vita" on the breathtaking Amalfi Coast. This romantic getaway features cliffside villages, azure waters, and world-class Italian cuisine. From the glamour of Positano to the history of Pompeii, experience the best of Southern Italy.',
     heroImage: 'amalfi-hero',
     galleryImages: ['amalfi-1', 'amalfi-2', 'amalfi-3'],
-    fastFacts: {
-      country: 'Italy',
-      language: 'Italian',
-      currency: 'Euro (EUR)',
-      bestTime: 'Apr-Jun, Sep-Oct',
-    },
-    itinerary: [
-      {
-        day: 1,
-        title: 'Arrival in Naples & Transfer to Positano',
-        description:
-          'Arrive at Naples Airport (NAP) and enjoy a scenic private transfer to your hotel in Positano. Enjoy the evening at your leisure, soaking in the stunning views.',
-      },
-      {
-        day: 2,
-        title: 'Exploring Positano',
-        description:
-          'Discover the charming, steep streets of Positano. Browse the chic boutiques, relax on the Spiaggia Grande beach, and enjoy a delicious seafood lunch by the sea.',
-      },
-      {
-        day: 3,
-        title: 'Island of Capri',
-        description:
-          'Take a private boat tour to the glamorous island of Capri. Visit the Blue Grotto, ride the chairlift to Monte Solaro for panoramic views, and explore the Piazzetta.',
-      },
-      {
-        day: 4,
-        title: 'Amalfi & Ravello',
-        description:
-          'Visit the historic town of Amalfi and its magnificent cathedral. Continue to the hilltop town of Ravello, known for its stunning gardens at Villa Rufolo and Villa Cimbrone.',
-      },
-      {
-        day: 5,
-        title: 'Pompeii & Wine Tasting',
-        description:
-          'Take a guided tour of the ancient Roman city of Pompeii, preserved by the eruption of Mount Vesuvius. Afterwards, enjoy a wine tasting and lunch at a vineyard on the slopes of the volcano.',
-      },
-      {
-        day: 6,
-        title: 'Cooking Class & Limoncello',
-        description:
-          "Learn the secrets of Italian cuisine with a hands-on cooking class. You'll also learn how to make the region's famous Limoncello liqueur.",
-      },
-      {
-        day: 7,
-        title: 'Path of the Gods Hike',
-        description:
-          'For the active traveler, hike a section of the famous "Path of the Gods" for unparalleled views of the coastline. Alternatively, enjoy a relaxing day at your hotel or exploring local villages.',
-      },
-      {
-        day: 8,
-        title: 'Departure',
-        description:
-          'Enjoy a final Italian breakfast and cappuccino before your private transfer to Naples for your departure.',
-      },
-    ],
-    inclusions: [
-      '7 nights in a luxury boutique hotel',
-      'Private airport transfers',
-      'Daily breakfast',
-      'Private boat tour to Capri',
-      'Guided tour of Pompeii',
-      'Cooking class and wine tasting',
-    ],
-    exclusions: [
-      'International airfare',
-      'Travel insurance',
-      'Most lunches and dinners',
-      'City taxes',
-      'Personal expenses',
-    ],
     tags: ['romance', 'coast', 'italy', 'food', 'luxury'],
   },
   {
     id: 'santorini-escape',
-    name: 'Santorini Sunset Escape',
-    destination: 'Santorini, Greece',
     price: 3800,
     duration: '6 Days',
-    description:
-      "Witness the world's most famous sunsets on the volcanic island of Santorini. Stay in a luxurious cliffside villa, sail the caldera on a private catamaran, and explore ancient ruins. This is the ultimate Greek island escape.",
     heroImage: 'santorini-hero',
     galleryImages: ['santorini-1', 'santorini-2', 'santorini-3'],
-    fastFacts: {
-      country: 'Greece',
-      language: 'Greek',
-      currency: 'Euro (EUR)',
-      bestTime: 'Apr-Jun, Sep-Oct',
-    },
-    itinerary: [
-      {
-        day: 1,
-        title: 'Arrival in Santorini',
-        description:
-          'Arrive at Santorini (Thira) Airport (JTR) and be transferred to your stunning cave hotel in Oia. Watch your first legendary Santorini sunset from your private terrace.',
-      },
-      {
-        day: 2,
-        title: 'Exploring Oia',
-        description:
-          'Wander through the picturesque alleyways of Oia, with its white-washed buildings, blue-domed churches, and charming shops. Enjoy an afternoon of leisure.',
-      },
-      {
-        day: 3,
-        title: 'Caldera Catamaran Cruise',
-        description:
-          "Embark on a private catamaran cruise around the caldera. You'll sail past the volcano, swim in hot springs, snorkel in crystal-clear waters, and enjoy a delicious BBQ lunch on board.",
-      },
-      {
-        day: 4,
-        title: 'Ancient Akrotiri & Wineries',
-        description:
-          'Explore the remarkably preserved prehistoric settlement of Akrotiri, often called the "Minoan Pompeii". Later, tour some of Santorini\'s unique wineries and taste the local Assyrtiko wine.',
-      },
-      {
-        day: 5,
-        title: 'Fira & Southern Beaches',
-        description:
-          'Visit the bustling capital of Fira, perched on the edge of the caldera. In the afternoon, explore the unique volcanic sand beaches of the south, such as Perissa and the Red Beach.',
-      },
-      {
-        day: 6,
-        title: 'Departure',
-        description:
-          'Enjoy one last view of the caldera over breakfast before your transfer to the airport for your flight home.',
-      },
-    ],
-    inclusions: [
-      '5 nights in a luxury cave hotel with caldera view',
-      'Private airport transfers',
-      'Daily breakfast',
-      'Private catamaran cruise with lunch',
-      'Winery tour and tasting',
-      'Guided tour of Akrotiri',
-    ],
-    exclusions: [
-      'International airfare',
-      'Travel insurance',
-      'Lunches and dinners',
-      'Personal expenses',
-    ],
     tags: ['sunsets', 'greece', 'island', 'romance', 'luxury'],
   },
   {
     id: 'serengeti-safari',
-    name: 'Serengeti Safari Adventure',
-    destination: 'Serengeti, Tanzania',
     price: 5500,
     duration: '10 Days',
-    description:
-      'Embark on a once-in-a-lifetime journey through the vast plains of the Serengeti. Witness the Great Migration, spot the "Big Five," and stay in luxurious safari lodges under the African stars.',
     heroImage: 'serengeti-hero',
     galleryImages: ['serengeti-1', 'serengeti-2', 'serengeti-3'],
-    fastFacts: {
-      country: 'Tanzania',
-      language: 'Swahili, English',
-      currency: 'Tanzanian Shilling (TZS)',
-      bestTime: 'Jun-Oct (Dry Season)',
-    },
-    itinerary: [
-      {
-        day: 1,
-        title: 'Arrival in Arusha',
-        description: 'Arrive at Kilimanjaro International Airport (JRO), transfer to your lodge in Arusha to relax and prepare for your safari.',
-      },
-      {
-        day: 2,
-        title: 'Tarangire National Park',
-        description: 'Journey to Tarangire National Park, famous for its large elephant herds and baobab trees. Enjoy an afternoon game drive.',
-      },
-      {
-        day: 3-5,
-        title: 'Central Serengeti',
-        description: 'Fly to the heart of the Serengeti. Spend three days exploring the Seronera Valley, a prime location for spotting big cats and resident wildlife.',
-      },
-      {
-        day: 6,
-        title: 'The Great Migration',
-        description: 'Depending on the season, travel to the northern or southern plains to witness the spectacular Great Migration of wildebeest and zebra.',
-      },
-      {
-        day: 7,
-        title: 'Ngorongoro Crater',
-        description: 'Descend into the Ngorongoro Crater, a UNESCO World Heritage site, for a full-day game drive in this unique, self-contained ecosystem.',
-      },
-      {
-        day: 8,
-        title: 'Maasai Village Visit',
-        description: 'Visit a traditional Maasai village to learn about their culture and way of life. Enjoy a cultural exchange with the local community.',
-      },
-      {
-        day: 9,
-        title: 'Leisure and Relaxation',
-        description: 'Enjoy a final day at your luxury safari lodge. Take a guided nature walk, relax by the pool, or simply enjoy the sounds of the African bush.',
-      },
-      {
-        day: 10,
-        title: 'Departure',
-        description: 'After a final breakfast, transfer to the airstrip for your flight back to Arusha and your onward journey.',
-      },
-    ],
-    inclusions: [
-      '9 nights in luxury safari lodges and tented camps',
-      'All internal flights and transfers',
-      'All meals on safari',
-      'Private 4x4 vehicle with expert guide',
-      'All park fees and game drives',
-      'Maasai village visit',
-    ],
-    exclusions: [
-      'International airfare',
-      'Visa fees',
-      'Gratuities for guides and staff',
-      'Optional activities like hot air balloon rides',
-    ],
     tags: ['safari', 'wildlife', 'africa', 'adventure', 'luxury'],
   },
   {
     id: 'patagonia-trek',
-    name: 'Patagonia Peaks & Glaciers',
-    destination: 'Patagonia, Chile & Argentina',
     price: 4800,
     duration: '12 Days',
-    description: 'Challenge yourself with an epic trek through the dramatic landscapes of Patagonia. See the iconic granite towers of Torres del Paine, the massive Perito Moreno Glacier, and the rugged beauty of Mount Fitz Roy.',
     heroImage: 'patagonia-hero',
     galleryImages: ['patagonia-1', 'patagonia-2', 'patagonia-3'],
-    fastFacts: {
-      country: 'Chile & Argentina',
-      language: 'Spanish',
-      currency: 'Chilean Peso (CLP) & Argentine Peso (ARS)',
-      bestTime: 'Nov-Mar (Summer)',
-    },
-    itinerary: [
-      {
-        day: 1,
-        title: 'Arrival in Punta Arenas, Chile',
-        description: 'Arrive in Punta Arenas and transfer to Puerto Natales, the gateway to Torres del Paine National Park. Settle into your hotel and attend a trek briefing.',
-      },
-      {
-        day: 2,
-        title: 'Torres del Paine: The "W" Trek Begins',
-        description: 'Begin the famous "W" Trek. Hike to the base of the iconic granite towers (Las Torres) for one of the most breathtaking views in Patagonia.',
-      },
-      {
-        day: 3,
-        title: 'French Valley',
-        description: 'Hike into the heart of the "W", the French Valley. You\'ll be surrounded by hanging glaciers and towering peaks.',
-      },
-      {
-        day: 4,
-        title: 'Grey Glacier',
-        description: 'Hike to the stunning Grey Glacier viewpoint. Witness massive icebergs calving from the glacier into the lake below.',
-      },
-      {
-        day: 5,
-        title: 'Cross to Argentina: El Calafate',
-        description: 'Cross the border into Argentina and travel to El Calafate, a town on the shore of Lago Argentino.',
-      },
-      {
-        day: 6,
-        title: 'Perito Moreno Glacier',
-        description: 'Experience the awe-inspiring Perito Moreno Glacier. Walk the boardwalks and watch as huge chunks of ice crash into the lake.',
-      },
-      {
-        day: 7,
-        title: 'El Chaltén & Fitz Roy',
-        description: 'Travel to El Chaltén, Argentina\'s trekking capital. Enjoy views of the iconic Mount Fitz Roy massif on arrival.',
-      },
-      {
-        day: 8-9,
-        title: 'Laguna de los Tres & Cerro Torre',
-        description: 'Spend two days hiking some of the most famous trails in the world to Laguna de los Tres (at the base of Fitz Roy) and Laguna Torre.',
-      },
-      {
-        day: 10,
-        title: 'Rest and Exploration',
-        description: 'Enjoy a well-deserved rest day in El Chaltén. Explore the town, visit a local brewery, or take a shorter hike.',
-      },
-      {
-        day: 11,
-        title: 'Return to El Calafate',
-        description: 'Travel back to El Calafate for a farewell dinner celebrating the completion of your epic Patagonian adventure.',
-      },
-      {
-        day: 12,
-        title: 'Departure',
-        description: 'Transfer to El Calafate Airport (FTE) for your departure.',
-      },
-    ],
-    inclusions: [
-      '11 nights in hotels and mountain lodges ("refugios")',
-      'All ground transportation and transfers',
-      'Most meals during treks',
-      'Expert bilingual trekking guides',
-      'National Park entrance fees',
-      'Perito Moreno Glacier tour',
-    ],
-    exclusions: [
-      'International and domestic airfare',
-      'Some meals in towns',
-      'Trekking gear rental',
-      'Gratuities',
-    ],
     tags: ['hiking', 'adventure', 'nature', 'mountains', 'glaciers'],
   },
   {
     id: 'tokyo-neon',
-    name: 'Tokyo: Neon & Tradition',
-    destination: 'Tokyo, Japan',
     price: 3500,
     duration: '8 Days',
-    description: 'Dive into the dazzling megacity of Tokyo, a place where ancient traditions collide with futuristic technology. Explore vibrant neighborhoods, savor world-class cuisine, and discover the serene temples hidden amongst the skyscrapers.',
     heroImage: 'tokyo-hero',
     galleryImages: ['tokyo-1', 'tokyo-2', 'tokyo-3'],
-    fastFacts: {
-      country: 'Japan',
-      language: 'Japanese',
-      currency: 'Japanese Yen (JPY)',
-      bestTime: 'Mar-May, Sep-Nov',
-    },
-    itinerary: [
-      {
-        day: 1,
-        title: 'Arrival in Tokyo',
-        description: 'Arrive at Narita (NRT) or Haneda (HND) airport and take a seamless transfer to your hotel in the bustling Shinjuku district.',
-      },
-      {
-        day: 2,
-        title: 'Shibuya Crossing & Harajuku',
-        description: 'Witness the iconic Shibuya Crossing, the world\'s busiest intersection. Then, dive into the colorful youth culture and street fashion of Harajuku.',
-      },
-      {
-        day: 3,
-        title: 'Tradition in Asakusa & Ueno',
-        description: 'Step back in time at Senso-ji, Tokyo\'s oldest temple. Explore the traditional shops of Nakamise-dori and visit the museums of Ueno Park.',
-      },
-      {
-        day: 4,
-        title: 'Tsukiji Market & Imperial Palace',
-        description: 'Start your day with the freshest sushi at the outer Tsukiji Fish Market. Later, visit the East Garden of the Imperial Palace, the home of the Emperor.',
-      },
-      {
-        day: 5,
-        title: 'Digital Art & TeamLab Borderless',
-        description: 'Immerse yourself in the groundbreaking digital art of the teamLab Borderless museum, a world of interactive light and color.',
-      },
-      {
-        day: 6,
-        title: 'Day Trip to Hakone',
-        description: 'Take a day trip to the beautiful mountain resort of Hakone. Enjoy views of Mount Fuji (weather permitting), ride the Hakone Ropeway, and cruise on Lake Ashi.',
-      },
-      {
-        day: 7,
-        title: 'Shinjuku Skyscraper Views & Golden Gai',
-        description: 'Ascend the Tokyo Metropolitan Government Building for panoramic city views. In the evening, explore the tiny, atmospheric bars of Shinjuku Golden Gai.',
-      },
-      {
-        day: 8,
-        title: 'Departure',
-        description: 'Enjoy a final morning in Tokyo for last-minute souvenir shopping before heading to the airport for your departure.',
-      },
-    ],
-    inclusions: [
-      '7 nights in a modern, centrally-located hotel',
-      'Airport transfers',
-      'Daily breakfast',
-      'Pasmo/Suica card for public transport',
-      'Entrance to teamLab Borderless',
-      'Hakone Free Pass for day trip',
-    ],
-    exclusions: [
-      'International airfare',
-      'Most lunches and dinners',
-      'Optional guided tours',
-      'Personal expenses',
-    ],
     tags: ['city', 'culture', 'japan', 'food', 'modern'],
   },
 ];
 
-export function getPackages(): Package[] {
-  return packages;
+const getTranslatedPackageData = (t: TranslationFunction, id: string) => {
+  const translationsMap: Record<string, Record<string, TranslationKey>> = {
+    'kyoto-zen': {
+      name: 'pkg_kyoto_name',
+      destination: 'pkg_kyoto_destination',
+      description: 'pkg_kyoto_description',
+      itinerary_1_title: 'pkg_kyoto_itinerary_1_title',
+      itinerary_1_description: 'pkg_kyoto_itinerary_1_description',
+      itinerary_2_title: 'pkg_kyoto_itinerary_2_title',
+      itinerary_2_description: 'pkg_kyoto_itinerary_2_description',
+      itinerary_3_title: 'pkg_kyoto_itinerary_3_title',
+      itinerary_3_description: 'pkg_kyoto_itinerary_3_description',
+      itinerary_4_title: 'pkg_kyoto_it_4_title',
+      itinerary_4_description: 'pkg_kyoto_it_4_description',
+      itinerary_5_title: 'pkg_kyoto_it_5_title',
+      itinerary_5_description: 'pkg_kyoto_it_5_description',
+      itinerary_6_title: 'pkg_kyoto_it_6_title',
+      itinerary_6_description: 'pkg_kyoto_it_6_description',
+      itinerary_7_title: 'pkg_kyoto_it_7_title',
+      itinerary_7_description: 'pkg_kyoto_it_7_description',
+      inclusion_1: 'pkg_kyoto_inclusion_1',
+      inclusion_2: 'pkg_kyoto_inclusion_2',
+      inclusion_3: 'pkg_kyoto_inclusion_3',
+      inclusion_4: 'pkg_kyoto_inclusion_4',
+      inclusion_5: 'pkg_kyoto_inclusion_5',
+      inclusion_6: 'pkg_kyoto_inclusion_6',
+      exclusion_1: 'pkg_kyoto_exclusion_1',
+      exclusion_2: 'pkg_kyoto_exclusion_2',
+      exclusion_3: 'pkg_kyoto_exclusion_3',
+      exclusion_4: 'pkg_kyoto_exclusion_4',
+      fast_fact_country: 'pkg_kyoto_ff_country',
+      fast_fact_language: 'pkg_kyoto_ff_language',
+      fast_fact_currency: 'pkg_kyoto_ff_currency',
+      fast_fact_best_time: 'pkg_kyoto_ff_best_time',
+    },
+    'amalfi-dreams': {
+      name: 'pkg_amalfi_name',
+      destination: 'pkg_amalfi_destination',
+      description: 'pkg_amalfi_description',
+      itinerary_1_title: 'pkg_amalfi_itinerary_1_title',
+      itinerary_1_description: 'pkg_amalfi_itinerary_1_description',
+      itinerary_2_title: 'pkg_amalfi_itinerary_2_title',
+      itinerary_2_description: 'pkg_amalfi_itinerary_2_description',
+      itinerary_3_title: 'pkg_amalfi_itinerary_3_title',
+      itinerary_3_description: 'pkg_amalfi_itinerary_3_description',
+      itinerary_4_title: 'pkg_amalfi_itinerary_4_title',
+      itinerary_4_description: 'pkg_amalfi_itinerary_4_description',
+      itinerary_5_title: 'pkg_amalfi_itinerary_5_title',
+      itinerary_5_description: 'pkg_amalfi_itinerary_5_description',
+      itinerary_6_title: 'pkg_amalfi_itinerary_6_title',
+      itinerary_6_description: 'pkg_amalfi_itinerary_6_description',
+      itinerary_7_title: 'pkg_amalfi_itinerary_7_title',
+      itinerary_7_description: 'pkg_amalfi_itinerary_7_description',
+      itinerary_8_title: 'pkg_amalfi_itinerary_8_title',
+      itinerary_8_description: 'pkg_amalfi_itinerary_8_description',
+      inclusion_1: 'pkg_amalfi_inclusion_1',
+      inclusion_2: 'pkg_amalfi_inclusion_2',
+      inclusion_3: 'pkg_amalfi_inclusion_3',
+      inclusion_4: 'pkg_amalfi_inclusion_4',
+      inclusion_5: 'pkg_amalfi_inclusion_5',
+      inclusion_6: 'pkg_amalfi_inclusion_6',
+      exclusion_1: 'pkg_amalfi_exclusion_1',
+      exclusion_2: 'pkg_amalfi_exclusion_2',
+      exclusion_3: 'pkg_amalfi_exclusion_3',
+      exclusion_4: 'pkg_amalfi_exclusion_4',
+      exclusion_5: 'pkg_amalfi_exclusion_5',
+      fast_fact_country: 'pkg_amalfi_ff_country',
+      fast_fact_language: 'pkg_amalfi_ff_language',
+      fast_fact_currency: 'pkg_amalfi_ff_currency',
+      fast_fact_best_time: 'pkg_amalfi_ff_best_time',
+    },
+    'santorini-escape': {
+      name: 'pkg_santorini_name',
+      destination: 'pkg_santorini_destination',
+      description: 'pkg_santorini_description',
+      itinerary_1_title: 'pkg_santorini_itinerary_1_title',
+      itinerary_1_description: 'pkg_santorini_itinerary_1_description',
+      itinerary_2_title: 'pkg_santorini_itinerary_2_title',
+      itinerary_2_description: 'pkg_santorini_itinerary_2_description',
+      itinerary_3_title: 'pkg_santorini_itinerary_3_title',
+      itinerary_3_description: 'pkg_santorini_itinerary_3_description',
+      itinerary_4_title: 'pkg_santorini_itinerary_4_title',
+      itinerary_4_description: 'pkg_santorini_itinerary_4_description',
+      itinerary_5_title: 'pkg_santorini_itinerary_5_title',
+      itinerary_5_description: 'pkg_santorini_itinerary_5_description',
+      itinerary_6_title: 'pkg_santorini_itinerary_6_title',
+      itinerary_6_description: 'pkg_santorini_itinerary_6_description',
+      inclusion_1: 'pkg_santorini_inclusion_1',
+      inclusion_2: 'pkg_santorini_inclusion_2',
+      inclusion_3: 'pkg_santorini_inclusion_3',
+      inclusion_4: 'pkg_santorini_inclusion_4',
+      inclusion_5: 'pkg_santorini_inclusion_5',
+      inclusion_6: 'pkg_santorini_inclusion_6',
+      exclusion_1: 'pkg_santorini_exclusion_1',
+      exclusion_2: 'pkg_santorini_exclusion_2',
+      exclusion_3: 'pkg_santorini_exclusion_3',
+      exclusion_4: 'pkg_santorini_exclusion_4',
+      fast_fact_country: 'pkg_santorini_ff_country',
+      fast_fact_language: 'pkg_santorini_ff_language',
+      fast_fact_currency: 'pkg_santorini_ff_currency',
+      fast_fact_best_time: 'pkg_santorini_ff_best_time',
+    },
+    'serengeti-safari': {
+      name: 'pkg_serengeti_name',
+      destination: 'pkg_serengeti_destination',
+      description: 'pkg_serengeti_description',
+      itinerary_1_title: 'pkg_serengeti_itinerary_1_title',
+      itinerary_1_description: 'pkg_serengeti_itinerary_1_description',
+      itinerary_2_title: 'pkg_serengeti_itinerary_2_title',
+      itinerary_2_description: 'pkg_serengeti_itinerary_2_description',
+      itinerary_3_title: 'pkg_serengeti_itinerary_3_title',
+      itinerary_3_description: 'pkg_serengeti_itinerary_3_description',
+      itinerary_4_title: 'pkg_serengeti_itinerary_4_title',
+      itinerary_4_description: 'pkg_serengeti_itinerary_4_description',
+      itinerary_5_title: 'pkg_serengeti_itinerary_5_title',
+      itinerary_5_description: 'pkg_serengeti_itinerary_5_description',
+      itinerary_6_title: 'pkg_serengeti_itinerary_6_title',
+      itinerary_6_description: 'pkg_serengeti_itinerary_6_description',
+      itinerary_7_title: 'pkg_serengeti_itinerary_7_title',
+      itinerary_7_description: 'pkg_serengeti_itinerary_7_description',
+      itinerary_8_title: 'pkg_serengeti_itinerary_8_title',
+      itinerary_8_description: 'pkg_serengeti_itinerary_8_description',
+      inclusion_1: 'pkg_serengeti_inclusion_1',
+      inclusion_2: 'pkg_serengeti_inclusion_2',
+      inclusion_3: 'pkg_serengeti_inclusion_3',
+      inclusion_4: 'pkg_serengeti_inclusion_4',
+      inclusion_5: 'pkg_serengeti_inclusion_5',
+      inclusion_6: 'pkg_serengeti_inclusion_6',
+      exclusion_1: 'pkg_serengeti_exclusion_1',
+      exclusion_2: 'pkg_serengeti_exclusion_2',
+      exclusion_3: 'pkg_serengeti_exclusion_3',
+      exclusion_4: 'pkg_serengeti_exclusion_4',
+      fast_fact_country: 'pkg_serengeti_ff_country',
+      fast_fact_language: 'pkg_serengeti_ff_language',
+      fast_fact_currency: 'pkg_serengeti_ff_currency',
+      fast_fact_best_time: 'pkg_serengeti_ff_best_time',
+    },
+    'patagonia-trek': {
+      name: 'pkg_patagonia_name',
+      destination: 'pkg_patagonia_destination',
+      description: 'pkg_patagonia_description',
+      itinerary_1_title: 'pkg_patagonia_itinerary_1_title',
+      itinerary_1_description: 'pkg_patagonia_itinerary_1_description',
+      itinerary_2_title: 'pkg_patagonia_itinerary_2_title',
+      itinerary_2_description: 'pkg_patagonia_itinerary_2_description',
+      itinerary_3_title: 'pkg_patagonia_itinerary_3_title',
+      itinerary_3_description: 'pkg_patagonia_itinerary_3_description',
+      itinerary_4_title: 'pkg_patagonia_itinerary_4_title',
+      itinerary_4_description: 'pkg_patagonia_itinerary_4_description',
+      itinerary_5_title: 'pkg_patagonia_itinerary_5_title',
+      itinerary_5_description: 'pkg_patagonia_itinerary_5_description',
+      itinerary_6_title: 'pkg_patagonia_itinerary_6_title',
+      itinerary_6_description: 'pkg_patagonia_itinerary_6_description',
+      itinerary_7_title: 'pkg_patagonia_itinerary_7_title',
+      itinerary_7_description: 'pkg_patagonia_itinerary_7_description',
+      itinerary_8_title: 'pkg_patagonia_itinerary_8_title',
+      itinerary_8_description: 'pkg_patagonia_itinerary_8_description',
+      itinerary_9_title: 'pkg_patagonia_itinerary_9_title',
+      itinerary_9_description: 'pkg_patagonia_itinerary_9_description',
+      itinerary_10_title: 'pkg_patagonia_itinerary_10_title',
+      itinerary_10_description: 'pkg_patagonia_itinerary_10_description',
+      itinerary_11_title: 'pkg_patagonia_itinerary_11_title',
+      itinerary_11_description: 'pkg_patagonia_itinerary_11_description',
+      itinerary_12_title: 'pkg_patagonia_itinerary_12_title',
+      itinerary_12_description: 'pkg_patagonia_itinerary_12_description',
+      inclusion_1: 'pkg_patagonia_inclusion_1',
+      inclusion_2: 'pkg_patagonia_inclusion_2',
+      inclusion_3: 'pkg_patagonia_inclusion_3',
+      inclusion_4: 'pkg_patagonia_inclusion_4',
+      inclusion_5: 'pkg_patagonia_inclusion_5',
+      inclusion_6: 'pkg_patagonia_inclusion_6',
+      exclusion_1: 'pkg_patagonia_exclusion_1',
+      exclusion_2: 'pkg_patagonia_exclusion_2',
+      exclusion_3: 'pkg_patagonia_exclusion_3',
+      exclusion_4: 'pkg_patagonia_exclusion_4',
+      fast_fact_country: 'pkg_patagonia_ff_country',
+      fast_fact_language: 'pkg_patagonia_ff_language',
+      fast_fact_currency: 'pkg_patagonia_ff_currency',
+      fast_fact_best_time: 'pkg_patagonia_ff_best_time',
+    },
+    'tokyo-neon': {
+      name: 'pkg_tokyo_name',
+      destination: 'pkg_tokyo_destination',
+      description: 'pkg_tokyo_description',
+      itinerary_1_title: 'pkg_tokyo_itinerary_1_title',
+      itinerary_1_description: 'pkg_tokyo_itinerary_1_description',
+      itinerary_2_title: 'pkg_tokyo_itinerary_2_title',
+      itinerary_2_description: 'pkg_tokyo_itinerary_2_description',
+      itinerary_3_title: 'pkg_tokyo_itinerary_3_title',
+      itinerary_3_description: 'pkg_tokyo_itinerary_3_description',
+      itinerary_4_title: 'pkg_tokyo_itinerary_4_title',
+      itinerary_4_description: 'pkg_tokyo_itinerary_4_description',
+      itinerary_5_title: 'pkg_tokyo_itinerary_5_title',
+      itinerary_5_description: 'pkg_tokyo_itinerary_5_description',
+      itinerary_6_title: 'pkg_tokyo_itinerary_6_title',
+      itinerary_6_description: 'pkg_tokyo_itinerary_6_description',
+      itinerary_7_title: 'pkg_tokyo_itinerary_7_title',
+      itinerary_7_description: 'pkg_tokyo_itinerary_7_description',
+      itinerary_8_title: 'pkg_tokyo_itinerary_8_title',
+      itinerary_8_description: 'pkg_tokyo_itinerary_8_description',
+      inclusion_1: 'pkg_tokyo_inclusion_1',
+      inclusion_2: 'pkg_tokyo_inclusion_2',
+      inclusion_3: 'pkg_tokyo_inclusion_3',
+      inclusion_4: 'pkg_tokyo_inclusion_4',
+      inclusion_5: 'pkg_tokyo_inclusion_5',
+      inclusion_6: 'pkg_tokyo_inclusion_6',
+      exclusion_1: 'pkg_tokyo_exclusion_1',
+      exclusion_2: 'pkg_tokyo_exclusion_2',
+      exclusion_3: 'pkg_tokyo_exclusion_3',
+      exclusion_4: 'pkg_tokyo_exclusion_4',
+      fast_fact_country: 'pkg_tokyo_ff_country',
+      fast_fact_language: 'pkg_tokyo_ff_language',
+      fast_fact_currency: 'pkg_tokyo_ff_currency',
+      fast_fact_best_time: 'pkg_tokyo_ff_best_time',
+    },
+  };
+
+  const packageKeys = translationsMap[id];
+  if (!packageKeys) {
+    return null;
+  }
+
+  const itinerary = [];
+  let i = 1;
+  while (packageKeys[`itinerary_${i}_title`]) {
+    itinerary.push({
+      day: i,
+      title: t(packageKeys[`itinerary_${i}_title`]),
+      description: t(packageKeys[`itinerary_${i}_description`]),
+    });
+    i++;
+  }
+
+  const inclusions = [];
+  i = 1;
+  while (packageKeys[`inclusion_${i}`]) {
+    inclusions.push(t(packageKeys[`inclusion_${i}`]));
+    i++;
+  }
+
+  const exclusions = [];
+  i = 1;
+  while (packageKeys[`exclusion_${i}`]) {
+    exclusions.push(t(packageKeys[`exclusion_${i}`]));
+    i++;
+  }
+
+  return {
+    name: t(packageKeys['name']),
+    destination: t(packageKeys['destination']),
+    description: t(packageKeys['description']),
+    itinerary,
+    inclusions,
+    exclusions,
+    fastFacts: {
+      country: t(packageKeys['fast_fact_country']),
+      language: t(packageKeys['fast_fact_language']),
+      currency: t(packageKeys['fast_fact_currency']),
+      bestTime: t(packageKeys['fast_fact_best_time']),
+    },
+  };
+};
+
+export function getPackages(t: TranslationFunction): Package[] {
+  return packagesData.map(pkg => {
+    const translatedData = getTranslatedPackageData(t, pkg.id);
+    return { ...pkg, ...translatedData } as Package;
+  });
 }
 
-export function getPackageById(id: string): Package | undefined {
-  return packages.find((p) => p.id === id);
+export function getPackageById(t: TranslationFunction, id: string): Package | undefined {
+  const basePackage = packagesData.find(p => p.id === id);
+  if (!basePackage) {
+    return undefined;
+  }
+  const translatedData = getTranslatedPackageData(t, id);
+  if (!translatedData) {
+    return undefined;
+  }
+  return { ...basePackage, ...translatedData } as Package;
 }
