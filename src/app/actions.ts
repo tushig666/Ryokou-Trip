@@ -1,6 +1,8 @@
+
 'use server';
 
 import { initialPromptPackageRecommendations } from '@/ai/flows/initial-prompt-package-recommendations';
+import { saveContactMessage } from '@/lib/firestore';
 import { z } from 'zod';
 
 const recommendationSchema = z.object({
@@ -54,6 +56,41 @@ export async function getAiRecommendations(
     return {
       error: 'An unexpected error occurred. Please try again.',
       recommendation: null,
+    };
+  }
+}
+
+const contactSchema = z.object({
+  name: z.string().min(1, 'Name is required.'),
+  email: z.string().email('Invalid email address.'),
+  message: z.string().min(1, 'Message is required.'),
+});
+
+export async function sendContactMessage(prevState: any, formData: FormData) {
+  const validatedFields = contactSchema.safeParse({
+    name: formData.get('name'),
+    email: formData.get('email'),
+    message: formData.get('message'),
+  });
+
+  if (!validatedFields.success) {
+    return {
+      error: validatedFields.error.flatten().fieldErrors,
+      success: false,
+    };
+  }
+
+  try {
+    await saveContactMessage(validatedFields.data);
+    return {
+      error: null,
+      success: true,
+    };
+  } catch (error) {
+    console.error('Error saving contact message:', error);
+    return {
+      error: 'An unexpected error occurred. Please try again.',
+      success: false,
     };
   }
 }

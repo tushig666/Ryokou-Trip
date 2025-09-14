@@ -6,7 +6,18 @@ import { Footer } from '@/components/footer';
 import Image from 'next/image';
 import { useLanguage } from '@/app/language-context';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
+import { useAuth } from '@/app/auth-context';
+import { useActionState, useEffect } from 'react';
+import { useFormStatus } from 'react-dom';
+import { sendContactMessage } from '@/app/actions';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { useToast } from '@/hooks/use-toast';
+import { Instagram, Mail, Send } from 'lucide-react';
+
 
 const teamMembers = [
   {
@@ -32,8 +43,45 @@ const teamMembers = [
   },
 ];
 
+const contactInitialState = {
+  error: null,
+  success: false,
+};
+
+function SubmitButton() {
+  const { t } = useLanguage();
+  const { pending } = useFormStatus();
+  return (
+    <Button type="submit" disabled={pending} className="w-full">
+      {pending ? t('Sending...' as any) : t('Send Message' as any)}
+      <Send className="ml-2 h-4 w-4" />
+    </Button>
+  );
+}
+
+
 export default function AboutPage() {
   const { t } = useLanguage();
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const [state, formAction] = useActionState(sendContactMessage, contactInitialState);
+
+  useEffect(() => {
+    if (state.error) {
+      toast({
+        variant: 'destructive',
+        title: t('Error' as any),
+        description: state.error,
+      });
+    }
+    if (state.success) {
+      toast({
+        title: t('Message Sent!' as any),
+        description: t('Thank you for contacting us. We will get back to you shortly.' as any),
+      });
+    }
+  }, [state, t, toast]);
+
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -127,6 +175,62 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+
+        <section id="contact" className="py-16 md:py-24">
+          <div className="container mx-auto max-w-4xl">
+            <div className="text-center">
+              <h2 className="font-headline text-3xl font-bold">
+                {t('Contact Us' as any)}
+              </h2>
+              <p className="mx-auto mt-2 max-w-2xl text-muted-foreground">
+                {t('Have questions? We\'d love to hear from you. Drop us a line and we\'ll get back to you.' as any)}
+              </p>
+            </div>
+            <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
+              <Card className="flex flex-col justify-center p-8">
+                <CardHeader>
+                  <CardTitle>{t('Get in Touch' as any)}</CardTitle>
+                  <CardDescription>{t('You can also reach us on social media.' as any)}</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                   <a href="mailto:hello@ryokou.com" className="flex items-center gap-3 text-lg transition-colors hover:text-accent">
+                    <Mail />
+                    <span>hello@ryokou.com</span>
+                  </a>
+                  <a href="#" className="flex items-center gap-3 text-lg transition-colors hover:text-accent">
+                    <Instagram />
+                    <span>@ryokoutravel</span>
+                  </a>
+                </CardContent>
+              </Card>
+               <Card>
+                <form action={formAction}>
+                  <CardHeader>
+                    <CardTitle>{t('Send a Message' as any)}</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="name">{t('Name' as any)}</Label>
+                      <Input id="name" name="name" defaultValue={user?.displayName ?? ''} required disabled={!!user} />
+                    </div>
+                     <div className="space-y-2">
+                      <Label htmlFor="email">{t('Email' as any)}</Label>
+                      <Input id="email" name="email" type="email" defaultValue={user?.email ?? ''} required disabled={!!user} />
+                    </div>
+                     <div className="space-y-2">
+                      <Label htmlFor="message">{t('Message' as any)}</Label>
+                      <Textarea id="message" name="message" rows={5} required />
+                    </div>
+                  </CardContent>
+                  <CardFooter>
+                    <SubmitButton />
+                  </CardFooter>
+                </form>
+              </Card>
+            </div>
+          </div>
+        </section>
+
       </main>
       <Footer />
     </div>
