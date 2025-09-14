@@ -26,6 +26,24 @@
       "imageHint": "greece island"
     },
     {
+      "id": "serengeti-hero",
+      "description": "A vast savanna with acacia trees and elephants in the distance during a golden sunset.",
+      "imageUrl": "https://picsum.photos/seed/serengeti-hero/1200/800",
+      "imageHint": "safari africa"
+    },
+    {
+      "id": "patagonia-hero",
+      "description": "Jagged, snow-capped mountains reflected in a crystal-clear turquoise lake.",
+      "imageUrl": "https://picsum.photos/seed/patagonia-hero/1200/800",
+      "imageHint": "patagonia mountains"
+    },
+    {
+      "id": "tokyo-hero",
+      "description": "A bustling Tokyo street at night, illuminated by bright neon signs and city lights.",
+      "imageUrl": "https://picsum.photos/seed/tokyo-hero/1200/800",
+      "imageHint": "tokyo night"
+    },
+    {
       "id": "ritz-kyoto",
       "description": "A luxurious hotel room with a view of a Japanese garden.",
       "imageUrl": "https://picsum.photos/seed/ritz-kyoto/800/600",
