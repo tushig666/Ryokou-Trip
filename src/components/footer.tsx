@@ -1,6 +1,11 @@
+
+'use client';
+
+import { useLanguage } from '@/app/language-context';
 import { Logo } from './icons';
 
 export function Footer() {
+  const { t } = useLanguage();
   return (
     <footer className="bg-secondary">
       <div className="container py-12">
@@ -11,48 +16,47 @@ export function Footer() {
               <span className="font-headline text-lg font-bold">Ryokou</span>
             </div>
             <p className="mt-4 max-w-sm text-muted-foreground">
-              Crafting unforgettable travel experiences that transcend the
-              ordinary.
+              {t('Crafting unforgettable travel experiences that transcend the ordinary.')}
             </p>
           </div>
           <div>
-            <h4 className="font-headline font-semibold">Explore</h4>
+            <h4 className="font-headline font-semibold">{t('Explore')}</h4>
             <ul className="mt-4 space-y-2 text-muted-foreground">
               <li>
                 <a href="/#packages" className="hover:text-foreground">
-                  Destinations
+                  {t('Destinations')}
                 </a>
               </li>
               <li>
                 <a href="#" className="hover:text-foreground">
-                  About Us
+                  {t('About Us')}
                 </a>
               </li>
               <li>
                 <a href="#" className="hover:text-foreground">
-                  Contact
+                  {t('Contact Us')}
                 </a>
               </li>
             </ul>
           </div>
           <div>
-            <h4 className="font-headline font-semibold">Legal</h4>
+            <h4 className="font-headline font-semibold">{t('Legal')}</h4>
             <ul className="mt-4 space-y-2 text-muted-foreground">
               <li>
                 <a href="#" className="hover:text-foreground">
-                  Privacy Policy
+                  {t('Privacy Policy')}
                 </a>
               </li>
               <li>
                 <a href="#" className="hover:text-foreground">
-                  Terms of Service
+                  {t('Terms of Service')}
                 </a>
               </li>
             </ul>
           </div>
         </div>
         <div className="mt-12 border-t pt-8 text-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Ryokou. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Ryokou. {t('All rights reserved.')}</p>
         </div>
       </div>
     </footer>

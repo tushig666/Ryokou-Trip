@@ -1,3 +1,6 @@
+
+'use client';
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { type Package } from '@/types';
@@ -11,12 +14,14 @@ import {
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Badge } from './ui/badge';
 import { ArrowRight } from 'lucide-react';
+import { useLanguage } from '@/app/language-context';
 
 interface PackageCardProps {
   packageData: Package;
 }
 
 export function PackageCard({ packageData }: PackageCardProps) {
+  const { t } = useLanguage();
   const image = PlaceHolderImages.find(
     (img) => img.id === packageData.heroImage
   );
@@ -55,11 +60,11 @@ export function PackageCard({ packageData }: PackageCardProps) {
           <p className="font-headline text-xl font-bold">
             ${packageData.price.toLocaleString()}
             <span className="text-sm font-normal text-muted-foreground">
-              /person
+              /{t('person')}
             </span>
           </p>
           <div className="flex items-center text-accent">
-            <span className="text-sm font-semibold">Details</span>
+            <span className="text-sm font-semibold">{t('Details')}</span>
             <ArrowRight className="ml-1 h-4 w-4 transform transition-transform duration-300 group-hover:translate-x-1" />
           </div>
         </CardFooter>

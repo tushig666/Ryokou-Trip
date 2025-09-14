@@ -1,3 +1,4 @@
+
 'use client';
 
 import { type Package } from '@/types';
@@ -10,12 +11,14 @@ import {
 } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { Calendar, Users } from 'lucide-react';
+import { useLanguage } from '@/app/language-context';
 
 interface BookingPanelProps {
   packageData: Package;
 }
 
 export function BookingPanel({ packageData }: BookingPanelProps) {
+  const { t } = useLanguage();
   const { toast } = useToast();
 
   const handleBooking = () => {
@@ -31,12 +34,12 @@ export function BookingPanel({ packageData }: BookingPanelProps) {
       <div className="hidden lg:block">
         <Card className="border-accent">
           <CardHeader>
-            <p className="text-muted-foreground">Starting from</p>
+            <p className="text-muted-foreground">{t('Starting from')}</p>
             <CardTitle className="font-headline text-4xl">
               ${packageData.price.toLocaleString()}
               <span className="text-lg font-normal text-muted-foreground">
                 {' '}
-                / person
+                / {t('person')}
               </span>
             </CardTitle>
           </CardHeader>
@@ -47,14 +50,14 @@ export function BookingPanel({ packageData }: BookingPanelProps) {
             </div>
             <div className="flex items-center gap-3">
               <Users className="h-5 w-5 text-accent" />
-              <p>Group and private tours available</p>
+              <p>{t('Group and private tours available')}</p>
             </div>
             <Button
               size="lg"
               className="mt-4 w-full bg-accent text-accent-foreground hover:bg-accent/90"
               onClick={handleBooking}
             >
-              Book This Trip
+              {t('Book This Trip')}
             </Button>
           </CardContent>
         </Card>
@@ -64,7 +67,7 @@ export function BookingPanel({ packageData }: BookingPanelProps) {
       <div className="fixed bottom-0 left-0 right-0 z-50 border-t bg-background p-4 lg:hidden">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-sm text-muted-foreground">From</p>
+            <p className="text-sm text-muted-foreground">{t('From')}</p>
             <p className="font-headline text-xl font-bold">
               ${packageData.price.toLocaleString()}
             </p>
@@ -74,7 +77,7 @@ export function BookingPanel({ packageData }: BookingPanelProps) {
             className="bg-accent text-accent-foreground hover:bg-accent/90"
             onClick={handleBooking}
           >
-            Book Now
+            {t('Book Now')}
           </Button>
         </div>
       </div>

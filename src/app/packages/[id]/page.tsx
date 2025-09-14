@@ -1,3 +1,4 @@
+
 'use client';
 
 import { notFound } from 'next/navigation';
@@ -15,6 +16,7 @@ import {
 } from '@/components/ui/accordion';
 import { CheckCircle2, XCircle } from 'lucide-react';
 import { FastFacts } from '@/components/fast-facts';
+import { useLanguage } from '@/app/language-context';
 
 interface PackagePageProps {
   params: { id: string };
@@ -23,6 +25,7 @@ interface PackagePageProps {
 export default function PackagePage({
   params,
 }: PackagePageProps) {
+  const { t } = useLanguage();
   const pkg = getPackageById(params.id);
 
   if (!pkg) {
@@ -60,7 +63,7 @@ export default function PackagePage({
             <div className="space-y-12 lg:col-span-8">
               <section>
                 <h2 className="mb-4 font-headline text-3xl font-bold">
-                  About this journey
+                  {t('About this journey')}
                 </h2>
                 <p className="text-lg leading-relaxed text-muted-foreground">
                   {pkg.description}
@@ -69,13 +72,13 @@ export default function PackagePage({
 
               <section>
                 <h2 className="mb-4 font-headline text-3xl font-bold">
-                  Itinerary
+                  {t('Itinerary')}
                 </h2>
                 <Accordion type="single" collapsible className="w-full">
                   {pkg.itinerary.map((item) => (
                     <AccordionItem key={item.day} value={`day-${item.day}`}>
                       <AccordionTrigger className="font-headline text-xl">
-                        Day {item.day}: {item.title}
+                        {t('Day')} {item.day}: {item.title}
                       </AccordionTrigger>
                       <AccordionContent className="leading-relaxed text-muted-foreground">
                         {item.description}
@@ -88,7 +91,7 @@ export default function PackagePage({
               <section className="grid grid-cols-1 gap-8 md:grid-cols-2">
                 <div>
                   <h2 className="mb-4 font-headline text-3xl font-bold">
-                    What's Included
+                    {t('What\'s Included')}
                   </h2>
                   <ul className="space-y-3">
                     {pkg.inclusions.map((item, index) => (
@@ -101,7 +104,7 @@ export default function PackagePage({
                 </div>
                 <div>
                   <h2 className="mb-4 font-headline text-3xl font-bold">
-                    What's Not Included
+                    {t('What\'s Not Included')}
                   </h2>
                   <ul className="space-y-3">
                     {pkg.exclusions.map((item, index) => (

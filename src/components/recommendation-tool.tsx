@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useActionState, useEffect } from 'react';
@@ -24,6 +25,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from './ui/select';
+import { useLanguage } from '@/app/language-context';
 
 const initialState = {
   error: null,
@@ -31,6 +33,7 @@ const initialState = {
 };
 
 function SubmitButton() {
+  const { t } = useLanguage();
   const { pending } = useFormStatus();
   return (
     <Button
@@ -38,13 +41,14 @@ function SubmitButton() {
       disabled={pending}
       className="w-full bg-accent text-accent-foreground hover:bg-accent/90"
     >
-      {pending ? 'Generating...' : 'Get Recommendations'}
+      {pending ? 'Generating...' : t('Get Recommendations')}
       <WandSparkles className="ml-2 h-5 w-5" />
     </Button>
   );
 }
 
 export function RecommendationTool() {
+  const { t } = useLanguage();
   const [state, formAction] = useActionState(
     getAiRecommendations,
     initialState
@@ -68,18 +72,17 @@ export function RecommendationTool() {
           <WandSparkles className="h-8 w-8 text-accent" />
         </div>
         <CardTitle className="font-headline text-3xl">
-          AI Travel Assistant
+          {t('AI Travel Assistant')}
         </CardTitle>
         <CardDescription className="mx-auto max-w-2xl">
-          Don't know where to start? Describe your dream vacation, and we'll
-          craft personalized suggestions just for you.
+          {t('Don\'t know where to start? Describe your dream vacation, and we\'ll craft personalized suggestions just for you.')}
         </CardDescription>
       </CardHeader>
       <form action={formAction}>
         <CardContent className="space-y-4">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
-              <Label htmlFor="destination">Destination</Label>
+              <Label htmlFor="destination">{t('Destination')}</Label>
               <Input
                 id="destination"
                 name="destination"
@@ -87,7 +90,7 @@ export function RecommendationTool() {
               />
             </div>
             <div>
-              <Label htmlFor="budget">Budget (USD)</Label>
+              <Label htmlFor="budget">{t('Budget (USD)')}</Label>
               <Input
                 id="budget"
                 name="budget"
@@ -96,7 +99,7 @@ export function RecommendationTool() {
               />
             </div>
             <div>
-              <Label htmlFor="duration">Duration (days)</Label>
+              <Label htmlFor="duration">{t('Duration (days)')}</Label>
               <Input
                 id="duration"
                 name="duration"
@@ -105,23 +108,23 @@ export function RecommendationTool() {
               />
             </div>
             <div>
-              <Label htmlFor="travelStyle">Travel Style</Label>
+              <Label htmlFor="travelStyle">{t('Travel Style')}</Label>
               <Select name="travelStyle">
                 <SelectTrigger id="travelStyle">
-                  <SelectValue placeholder="Select a style" />
+                  <SelectValue placeholder={t('Select a style')} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="relaxing">Relaxing</SelectItem>
-                  <SelectItem value="adventure">Adventure</SelectItem>
-                  <SelectItem value="cultural">Cultural</SelectItem>
-                  <SelectItem value="foodie">Foodie</SelectItem>
-                  <SelectItem value="luxury">Luxury</SelectItem>
+                  <SelectItem value="relaxing">{t('Relaxing')}</SelectItem>
+                  <SelectItem value="adventure">{t('Adventure')}</SelectItem>
+                  <SelectItem value="cultural">{t('Cultural')}</SelectItem>
+                  <SelectItem value="foodie">{t('Foodie')}</SelectItem>
+                  <SelectItem value="luxury">{t('Luxury')}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
           </div>
           <div>
-            <Label htmlFor="interests">Other Interests</Label>
+            <Label htmlFor="interests">{t('Other Interests')}</Label>
             <Textarea
               id="interests"
               name="preferences"
@@ -139,7 +142,7 @@ export function RecommendationTool() {
         <CardContent>
           <div className="mt-6 rounded-lg border bg-background p-6">
             <h3 className="mb-4 font-headline text-2xl">
-              Your Personalized Suggestions:
+              {t('Your Personalized Suggestions:')}
             </h3>
             <p className="whitespace-pre-wrap text-muted-foreground">
               {state.recommendation}

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Header } from '@/components/header';
@@ -16,8 +17,6 @@ import {
   Clock,
   Plane,
   Star,
-  Users,
-  Utensils,
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import {
@@ -133,8 +132,7 @@ export default function Home() {
               {t('Unforgettable Journeys, Crafted for You')}
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-lg text-white/80">
-              Discover bespoke travel experiences that transcend the ordinary.
-              Your next adventure awaits.
+              {t('Discover bespoke travel experiences that transcend the ordinary. Your next adventure awaits.')}
             </p>
             <div className="mt-8 flex justify-center">
               <Button
@@ -143,7 +141,7 @@ export default function Home() {
                 className="bg-accent text-accent-foreground hover:bg-accent/90"
               >
                 <a href="#packages">
-                  Explore Packages <ArrowDown className="ml-2 h-5 w-5" />
+                  {t('Explore Packages')} <ArrowDown className="ml-2 h-5 w-5" />
                 </a>
               </Button>
             </div>
@@ -173,16 +171,15 @@ export default function Home() {
               <TabsContent value="packages">
                 <div className="py-12">
                   <h2 className="mb-4 text-center font-headline text-3xl font-bold md:text-4xl">
-                    Curated Travel Packages
+                    {t('Curated Travel Packages')}
                   </h2>
                   <p className="mx-auto mb-12 max-w-2xl text-center text-muted-foreground">
-                    Explore our hand-picked selection of luxury travel
-                    packages. Use the search below to find your perfect getaway.
+                    {t('Explore our hand-picked selection of luxury travel packages. Use the search below to find your perfect getaway.')}
                   </p>
                   <div className="mx-auto mb-8 max-w-lg">
                     <Input
                       type="search"
-                      placeholder="Search by destination, tag, or name..."
+                      placeholder={t('Search by destination, tag, or name...')}
                       className="h-12 text-base"
                     />
                   </div>
@@ -196,11 +193,10 @@ export default function Home() {
               <TabsContent value="flights">
                 <div className="py-12">
                   <h2 className="mb-4 text-center font-headline text-3xl font-bold md:text-4xl">
-                    Find Your Flight
+                    {t('Find Your Flight')}
                   </h2>
                   <p className="mx-auto mb-12 max-w-2xl text-center text-muted-foreground">
-                    Search for the best flight deals from our trusted partners.
-                    Your next journey starts here.
+                    {t('Search for the best flight deals from our trusted partners. Your next journey starts here.')}
                   </p>
                   <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
                     {exampleFlights.map((flight, index) => (
@@ -214,7 +210,7 @@ export default function Home() {
                               {flight.airline}
                             </CardTitle>
                             <Badge variant="outline">
-                              From ${flight.price}
+                              {t('From')} ${flight.price}
                             </Badge>
                           </div>
                           <CardDescription className="flex items-center gap-2 pt-2">
@@ -232,7 +228,7 @@ export default function Home() {
                         </CardContent>
                         <CardFooter>
                           <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
-                            Book Flight
+                            {t('Book Flight')}
                           </Button>
                         </CardFooter>
                       </Card>
@@ -243,11 +239,10 @@ export default function Home() {
               <TabsContent value="hotels">
                 <div className="py-12">
                   <h2 className="mb-4 text-center font-headline text-3xl font-bold md:text-4xl">
-                    Find Your Perfect Stay
+                    {t('Find Your Perfect Stay')}
                   </h2>
                   <p className="mx-auto mb-12 max-w-2xl text-center text-muted-foreground">
-                    From luxury suites to charming boutique hotels, find the
-                    perfect accommodation for your trip.
+                    {t('From luxury suites to charming boutique hotels, find the perfect accommodation for your trip.')}
                   </p>
                   <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
                     {exampleHotels.map((hotel) => {
@@ -291,13 +286,13 @@ export default function Home() {
                             </div>
                             <div className="my-4 flex justify-between rounded-lg border p-4 text-sm">
                               <div>
-                                <p className="font-semibold">Guests</p>
+                                <p className="font-semibold">{t('Guests')}</p>
                                 <p className="text-muted-foreground">
                                   {hotel.guests}
                                 </p>
                               </div>
                               <div>
-                                <p className="font-semibold">Food</p>
+                                <p className="font-semibold">{t('Food')}</p>
                                 <p className="text-muted-foreground">
                                   {hotel.food}
                                 </p>
@@ -305,18 +300,18 @@ export default function Home() {
                             </div>
 
                             <div className="text-right">
-                              <p className="text-muted-foreground">From</p>
+                              <p className="text-muted-foreground">{t('From')}</p>
                               <p className="font-headline text-2xl font-bold">
                                 ${hotel.price}
                                 <span className="text-base font-normal">
-                                  /night
+                                  {t('/night')}
                                 </span>
                               </p>
                             </div>
                           </CardContent>
                           <CardFooter className="p-6 pt-0">
                             <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
-                              Book Hotel
+                              {t('Book Hotel')}
                             </Button>
                           </CardFooter>
                         </Card>
