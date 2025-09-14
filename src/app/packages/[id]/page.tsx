@@ -15,7 +15,6 @@ import {
 } from '@/components/ui/accordion';
 import { CheckCircle2, XCircle } from 'lucide-react';
 import { FastFacts } from '@/components/fast-facts';
-import { useLanguage } from '@/app/language-context';
 
 interface PackagePageProps {
   params: { id: string };

@@ -4,7 +4,7 @@
 import * as React from 'react';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
-import { LanguageProvider } from '@/app/language-context';
+import { LanguageProvider, useLanguage } from '@/app/language-context';
 
 export default function RootLayout({
   children,
@@ -45,15 +45,4 @@ function AppContent({ children }: { children: React.ReactNode }) {
       </body>
     </html>
   );
-}
-
-// Dummy hook for context type. We'll create a real one.
-function useLanguage() {
-  const context = React.useContext(
-    (LanguageProvider as any)._context as React.Context<{ language: string }>
-  );
-  if (context === undefined) {
-    return { language: 'en' };
-  }
-  return context;
 }
