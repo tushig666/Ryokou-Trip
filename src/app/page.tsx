@@ -146,7 +146,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="recommendations" className="bg-secondary py-16 md:py-24">
+        <section id="recommendations" className="bg-background py-16 md:py-24">
           <div className="container max-w-4xl">
             <RecommendationTool />
           </div>
