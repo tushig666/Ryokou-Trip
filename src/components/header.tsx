@@ -15,6 +15,8 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuSeparator,
+  DropdownMenuLabel,
 } from '@/components/ui/dropdown-menu';
 import { Globe, Menu, Luggage } from 'lucide-react';
 import { useState } from 'react';
@@ -22,7 +24,10 @@ import { useToast } from '@/hooks/use-toast';
 import type { TranslationKey } from '@/lib/translations';
 import { useLanguage, type LanguageOption } from '@/app/language-context';
 import { useTrip } from '@/app/trip-context';
+import { useAuth } from '@/app/auth-context';
 import { Badge } from './ui/badge';
+import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
+import { Skeleton } from './ui/skeleton';
 
 const languages = [
   { code: 'en', name: 'English' },
@@ -36,6 +41,7 @@ export function Header() {
   const { toast } = useToast();
   const { t, setLanguage } = useLanguage();
   const { tripItems } = useTrip();
+  const { user, loading, signInWithGoogle, signOut } = useAuth();
 
   const navLinks: { href: string; labelKey: TranslationKey }[] = [
     { href: '/#packages', labelKey: 'Packages' },
@@ -118,12 +124,15 @@ export function Header() {
                     ))}
                   </nav>
                   <div className="mt-8 flex flex-col gap-4">
-                    <Button
-                      variant="ghost"
-                      onClick={() => handleComingSoon('Sign In')}
-                    >
-                      {t('Sign In')}
-                    </Button>
+                    {user ? (
+                      <Button variant="ghost" onClick={signOut}>
+                        {t('Sign Out' as any)}
+                      </Button>
+                    ) : (
+                      <Button variant="ghost" onClick={signInWithGoogle}>
+                        {t('Sign In')}
+                      </Button>
+                    )}
                     <Button
                       variant="outline"
                       className="border-accent text-accent hover:bg-accent hover:text-accent-foreground"
@@ -171,16 +180,46 @@ export function Header() {
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
-            <Button variant="ghost" onClick={() => handleComingSoon('Sign In')}>
-              {t('Sign In')}
-            </Button>
-            <Button
-              variant="outline"
-              className="border-accent text-accent hover:bg-accent hover:text-accent-foreground"
-              onClick={() => handleComingSoon('Contact Us')}
-            >
-              {t('Contact Us')}
-            </Button>
+
+            {loading ? (
+              <Skeleton className="h-10 w-24" />
+            ) : user ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" className="relative h-8 w-8 rounded-full">
+                    <Avatar className="h-8 w-8">
+                      <AvatarImage src={user.photoURL!} alt={user.displayName!} />
+                      <AvatarFallback>{user.displayName?.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuLabel>{user.displayName}</DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={() => handleComingSoon('Profile')}>
+                    {t('Profile' as any)}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => handleComingSoon('Settings')}>
+                    {t('Settings' as any)}
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={signOut}>{t('Sign Out' as any)}</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <>
+                <Button variant="ghost" onClick={signInWithGoogle}>
+                  {t('Sign In')}
+                </Button>
+                <Button
+                  variant="outline"
+                  className="border-accent text-accent hover:bg-accent hover:text-accent-foreground"
+                  onClick={() => handleComingSoon('Contact Us')}
+                >
+                  {t('Contact Us')}
+                </Button>
+              </>
+            )}
           </div>
         </div>
       </div>

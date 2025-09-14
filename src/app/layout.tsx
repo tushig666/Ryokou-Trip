@@ -6,6 +6,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { LanguageProvider, useLanguage } from '@/app/language-context';
 import { TripProvider } from '@/app/trip-context';
+import { AuthProvider } from './auth-context';
 
 export default function RootLayout({
   children,
@@ -15,16 +16,15 @@ export default function RootLayout({
   return (
     <LanguageProvider>
       <TripProvider>
-        <AppContent>{children}</AppContent>
+        <AuthProvider>
+          <AppContent>{children}</AppContent>
+        </AuthProvider>
       </TripProvider>
     </LanguageProvider>
   );
 }
 
 function AppContent({ children }: { children: React.ReactNode }) {
-  // We need a sub-component to access the context
-  // because the html tag needs the lang attribute from the context.
-  // The provider must be outside the component that consumes it.
   const { language } = useLanguage();
 
   return (
