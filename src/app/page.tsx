@@ -35,8 +35,15 @@ import {
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { useLanguage } from './language-context';
+import type { TranslationKey } from '@/lib/translations';
 
-const exampleFlights = [
+const exampleFlights: {
+  airline: TranslationKey;
+  from: TranslationKey;
+  to: TranslationKey;
+  price: number;
+  duration: string;
+}[] = [
   {
     airline: 'SkyLink Airways',
     from: 'New York (JFK)',
@@ -67,7 +74,15 @@ const exampleFlights = [
   },
 ];
 
-const exampleHotels = [
+const exampleHotels: {
+  id: string;
+  name: TranslationKey;
+  location: TranslationKey;
+  price: number;
+  rating: number;
+  guests: TranslationKey;
+  food: TranslationKey;
+}[] = [
   {
     id: 'ritz-kyoto',
     name: 'The Ritz-Carlton, Kyoto',
@@ -207,7 +222,7 @@ export default function Home() {
                         <CardHeader>
                           <div className="flex items-center justify-between">
                             <CardTitle className="font-headline text-xl">
-                              {flight.airline}
+                              {t(flight.airline)}
                             </CardTitle>
                             <Badge variant="outline">
                               {t('From')} ${flight.price}
@@ -215,9 +230,9 @@ export default function Home() {
                           </div>
                           <CardDescription className="flex items-center gap-2 pt-2">
                             <Plane className="h-4 w-4" />
-                            <span>{flight.from}</span>
+                            <span>{t(flight.from)}</span>
                             <ArrowRight className="h-4 w-4" />
-                            <span>{flight.to}</span>
+                            <span>{t(flight.to)}</span>
                           </CardDescription>
                         </CardHeader>
                         <CardContent className="flex items-center gap-4 text-sm text-muted-foreground">
@@ -271,10 +286,10 @@ export default function Home() {
                             <div className="flex items-start justify-between">
                               <div>
                                 <CardTitle className="font-headline text-xl">
-                                  {hotel.name}
+                                  {t(hotel.name)}
                                 </CardTitle>
                                 <CardDescription>
-                                  {hotel.location}
+                                  {t(hotel.location)}
                                 </CardDescription>
                               </div>
                               <div className="flex items-center gap-1">
@@ -288,13 +303,13 @@ export default function Home() {
                               <div>
                                 <p className="font-semibold">{t('Guests')}</p>
                                 <p className="text-muted-foreground">
-                                  {hotel.guests}
+                                  {t(hotel.guests)}
                                 </p>
                               </div>
                               <div>
                                 <p className="font-semibold">{t('Food')}</p>
                                 <p className="text-muted-foreground">
-                                  {hotel.food}
+                                  {t(hotel.food)}
                                 </p>
                               </div>
                             </div>
@@ -328,3 +343,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
