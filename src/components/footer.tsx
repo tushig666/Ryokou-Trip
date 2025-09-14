@@ -19,7 +19,7 @@ export function Footer() {
             <h4 className="font-headline font-semibold">Explore</h4>
             <ul className="mt-4 space-y-2 text-muted-foreground">
               <li>
-                <a href="#" className="hover:text-foreground">
+                <a href="/#packages" className="hover:text-foreground">
                   Destinations
                 </a>
               </li>
