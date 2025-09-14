@@ -6,7 +6,14 @@ import { getPackages } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { ArrowDown, BedDouble, Briefcase, Plane } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowRight,
+  BedDouble,
+  Briefcase,
+  Clock,
+  Plane,
+} from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import {
   Tabs,
@@ -18,9 +25,42 @@ import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+
+const exampleFlights = [
+  {
+    airline: 'SkyLink Airways',
+    from: 'New York (JFK)',
+    to: 'Kyoto (KIX)',
+    price: 1250,
+    duration: '14h 30m',
+  },
+  {
+    airline: 'Azure Wings',
+    from: 'London (LHR)',
+    to: 'Amalfi (NAP)',
+    price: 350,
+    duration: '2h 45m',
+  },
+  {
+    airline: 'Helios Air',
+    from: 'Paris (CDG)',
+    to: 'Santorini (JTR)',
+    price: 420,
+    duration: '3h 15m',
+  },
+  {
+    airline: 'Global Voyager',
+    from: 'Los Angeles (LAX)',
+    to: 'Tokyo (HND)',
+    price: 980,
+    duration: '11h 20m',
+  },
+];
 
 export default function Home() {
   const packages = getPackages();
@@ -108,20 +148,51 @@ export default function Home() {
                 </div>
               </TabsContent>
               <TabsContent value="flights">
-                <Card className="mt-12">
-                  <CardHeader>
-                    <CardTitle>Flights</CardTitle>
-                    <CardDescription>
-                      This feature is coming soon!
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <p>
-                      We are working hard to bring you a seamless flight booking
-                      experience. Stay tuned!
-                    </p>
-                  </CardContent>
-                </Card>
+                <div className="py-12">
+                  <h2 className="mb-4 text-center font-headline text-3xl font-bold md:text-4xl">
+                    Find Your Flight
+                  </h2>
+                  <p className="mx-auto mb-12 max-w-2xl text-center text-muted-foreground">
+                    Search for the best flight deals from our trusted partners.
+                    Your next journey starts here.
+                  </p>
+                  <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+                    {exampleFlights.map((flight, index) => (
+                      <Card
+                        key={index}
+                        className="transition-all duration-300 hover:shadow-lg"
+                      >
+                        <CardHeader>
+                          <div className="flex items-center justify-between">
+                            <CardTitle className="font-headline text-xl">
+                              {flight.airline}
+                            </CardTitle>
+                            <Badge variant="outline">
+                              From ${flight.price}
+                            </Badge>
+                          </div>
+                          <CardDescription className="flex items-center gap-2 pt-2">
+                            <Plane className="h-4 w-4" />
+                            <span>{flight.from}</span>
+                            <ArrowRight className="h-4 w-4" />
+                            <span>{flight.to}</span>
+                          </CardDescription>
+                        </CardHeader>
+                        <CardContent className="flex items-center gap-4 text-sm text-muted-foreground">
+                          <div className="flex items-center gap-2">
+                            <Clock className="h-4 w-4" />
+                            <span>{flight.duration}</span>
+                          </div>
+                        </CardContent>
+                        <CardFooter>
+                          <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+                            Book Flight
+                          </Button>
+                        </CardFooter>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
               </TabsContent>
               <TabsContent value="hotels">
                 <Card className="mt-12">
