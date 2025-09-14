@@ -16,7 +16,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Globe, Menu, ShoppingBag } from 'lucide-react';
+import { Globe, Menu, Luggage } from 'lucide-react';
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import type { TranslationKey } from '@/lib/translations';
@@ -128,7 +128,7 @@ export function Header() {
           <div className="hidden items-center space-x-2 md:flex">
             <Button variant="ghost" asChild>
               <Link href="/trip" className="relative">
-                <ShoppingBag />
+                <Luggage />
                 <span className="sr-only">{t('My Trip')}</span>
                 {tripItems.length > 0 && (
                   <Badge
