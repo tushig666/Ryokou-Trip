@@ -1,41 +1,110 @@
+// src/components/header.tsx
+'use client';
+
 import Link from 'next/link';
 import { Logo } from '@/components/icons';
 import { Button } from './ui/button';
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+  SheetClose,
+} from '@/components/ui/sheet';
+import { Menu } from 'lucide-react';
+import { useState } from 'react';
+
+const navLinks = [
+  { href: '/#packages', label: 'Packages' },
+  { href: '/#flights', label: 'Flights' },
+  { href: '/#hotels', label: 'Hotels' },
+  { href: '/#recommendations', label: 'Recommendations' },
+];
 
 export function Header() {
+  const [isSheetOpen, setIsSheetOpen] = useState(false);
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-14 max-w-screen-2xl items-center">
-        <div className="mr-4 flex">
+      <div className="container flex h-16 max-w-screen-2xl items-center">
+        <div className="mr-4 flex items-center">
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <Logo className="h-6 w-6 text-accent" />
-            <span className="font-headline font-bold sm:inline-block">
+            <span className="font-headline text-lg font-bold sm:inline-block">
               Ryokou
             </span>
           </Link>
           <nav className="hidden items-center gap-6 text-sm md:flex">
-            <Link
-              href="/#packages"
-              className="text-foreground/60 transition-colors hover:text-foreground/80"
-            >
-              Packages
-            </Link>
-            <Link
-              href="/#recommendations"
-              className="text-foreground/60 transition-colors hover:text-foreground/80"
-            >
-              Recommendations
-            </Link>
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-foreground/60 transition-colors hover:text-foreground/80"
+              >
+                {link.label}
+              </Link>
+            ))}
           </nav>
         </div>
+
         <div className="flex flex-1 items-center justify-end space-x-2">
-          <Button variant="ghost">Sign In</Button>
-          <Button
-            variant="outline"
-            className="border-accent text-accent hover:bg-accent hover:text-accent-foreground"
-          >
-            Contact Us
-          </Button>
+          {/* Mobile Menu */}
+          <div className="md:hidden">
+            <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <Menu />
+                  <span className="sr-only">Open Menu</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right">
+                <div className="flex flex-col p-6">
+                  <Link
+                    href="/"
+                    className="mb-8 flex items-center space-x-2"
+                    onClick={() => setIsSheetOpen(false)}
+                  >
+                    <Logo className="h-6 w-6 text-accent" />
+                    <span className="font-headline text-lg font-bold">
+                      Ryokou
+                    </span>
+                  </Link>
+                  <nav className="flex flex-col items-start gap-6 text-lg">
+                    {navLinks.map((link) => (
+                      <SheetClose key={link.href} asChild>
+                        <Link
+                          href={link.href}
+                          className="text-foreground/80 transition-colors hover:text-foreground"
+                          onClick={() => setIsSheetOpen(false)}
+                        >
+                          {link.label}
+                        </Link>
+                      </SheetClose>
+                    ))}
+                  </nav>
+                  <div className="mt-8 flex flex-col gap-4">
+                    <Button variant="ghost">Sign In</Button>
+                    <Button
+                      variant="outline"
+                      className="border-accent text-accent hover:bg-accent hover:text-accent-foreground"
+                    >
+                      Contact Us
+                    </Button>
+                  </div>
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
+
+          {/* Desktop Buttons */}
+          <div className="hidden items-center space-x-2 md:flex">
+            <Button variant="ghost">Sign In</Button>
+            <Button
+              variant="outline"
+              className="border-accent text-accent hover:bg-accent hover:text-accent-foreground"
+            >
+              Contact Us
+            </Button>
+          </div>
         </div>
       </div>
     </header>

@@ -152,17 +152,17 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="packages" className="py-16 md:py-24">
+        <section id="content-tabs" className="py-16 md:py-24">
           <div className="container">
             <Tabs defaultValue="packages" className="w-full">
               <TabsList className="grid w-full grid-cols-3 md:mx-auto md:w-1/2">
-                <TabsTrigger value="packages">
+                <TabsTrigger value="packages" id="packages">
                   <Briefcase className="mr-2" /> Packages
                 </TabsTrigger>
-                <TabsTrigger value="flights">
+                <TabsTrigger value="flights" id="flights">
                   <Plane className="mr-2" /> Flights
                 </TabsTrigger>
-                <TabsTrigger value="hotels">
+                <TabsTrigger value="hotels" id="hotels">
                   <BedDouble className="mr-2" /> Hotels
                 </TabsTrigger>
               </TabsList>
