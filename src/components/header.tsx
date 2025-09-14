@@ -52,6 +52,13 @@ export function Header() {
     });
   };
 
+  const handleComingSoon = (feature: string) => {
+    toast({
+      title: `${feature} Coming Soon`,
+      description: `The ${feature.toLowerCase()} functionality is not yet implemented.`,
+    });
+  };
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 max-w-screen-2xl items-center">
@@ -111,10 +118,16 @@ export function Header() {
                     ))}
                   </nav>
                   <div className="mt-8 flex flex-col gap-4">
-                    <Button variant="ghost">{t('Sign In')}</Button>
+                    <Button
+                      variant="ghost"
+                      onClick={() => handleComingSoon('Sign In')}
+                    >
+                      {t('Sign In')}
+                    </Button>
                     <Button
                       variant="outline"
                       className="border-accent text-accent hover:bg-accent hover:text-accent-foreground"
+                      onClick={() => handleComingSoon('Contact Us')}
                     >
                       {t('Contact Us')}
                     </Button>
@@ -158,10 +171,13 @@ export function Header() {
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
-            <Button variant="ghost">{t('Sign In')}</Button>
+            <Button variant="ghost" onClick={() => handleComingSoon('Sign In')}>
+              {t('Sign In')}
+            </Button>
             <Button
               variant="outline"
               className="border-accent text-accent hover:bg-accent hover:text-accent-foreground"
+              onClick={() => handleComingSoon('Contact Us')}
             >
               {t('Contact Us')}
             </Button>
