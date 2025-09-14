@@ -48,6 +48,7 @@ export function Header() {
     { href: '/#flights', labelKey: 'Flights' },
     { href: '/#hotels', labelKey: 'Hotels' },
     { href: '/#recommendations', labelKey: 'Recommendations' },
+    { href: '/about', labelKey: 'About Us' },
   ];
 
   const handleLanguageChange = (lang: LanguageOption) => {
@@ -136,9 +137,9 @@ export function Header() {
                     <Button
                       variant="outline"
                       className="border-accent text-accent hover:bg-accent hover:text-accent-foreground"
-                      onClick={() => handleComingSoon('Contact Us')}
+                      asChild
                     >
-                      {t('Contact Us')}
+                      <Link href="/contact">{t('Contact Us')}</Link>
                     </Button>
                   </div>
                 </div>
@@ -214,9 +215,9 @@ export function Header() {
                 <Button
                   variant="outline"
                   className="border-accent text-accent hover:bg-accent hover:text-accent-foreground"
-                  onClick={() => handleComingSoon('Contact Us')}
+                  asChild
                 >
-                  {t('Contact Us')}
+                  <Link href="/contact">{t('Contact Us')}</Link>
                 </Button>
               </>
             )}

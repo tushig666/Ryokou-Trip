@@ -34,9 +34,9 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <a href="#" className="hover:text-foreground">
+                <Link href="/contact" className="hover:text-foreground">
                   {t('Contact Us')}
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
