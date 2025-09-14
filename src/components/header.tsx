@@ -10,7 +10,13 @@ import {
   SheetTrigger,
   SheetClose,
 } from '@/components/ui/sheet';
-import { Menu } from 'lucide-react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { Globe, Menu } from 'lucide-react';
 import { useState } from 'react';
 
 const navLinks = [
@@ -18,6 +24,13 @@ const navLinks = [
   { href: '/#flights', label: 'Flights' },
   { href: '/#hotels', label: 'Hotels' },
   { href: '/#recommendations', label: 'Recommendations' },
+];
+
+const languages = [
+  { code: 'en', name: 'English' },
+  { code: 'ja', name: 'Japanese' },
+  { code: 'mn', name: 'Mongolian' },
+  { code: 'zh', name: 'Chinese' },
 ];
 
 export function Header() {
@@ -97,6 +110,21 @@ export function Header() {
 
           {/* Desktop Buttons */}
           <div className="hidden items-center space-x-2 md:flex">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <Globe />
+                  <span className="sr-only">Select Language</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                {languages.map((lang) => (
+                  <DropdownMenuItem key={lang.code}>
+                    {lang.name}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
             <Button variant="ghost">Sign In</Button>
             <Button
               variant="outline"
