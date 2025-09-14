@@ -10,7 +10,9 @@ export const Logo = ({ className, ...props }: React.SVGProps<SVGSVGElement>) => 
     className={className}
     {...props}
   >
-    <circle cx="12" cy="12" r="10" />
-    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+    <path d="M21.3,12.2a10,10,0,1,1-3.6-3.6" />
+    <path d="M12,2a10,10,0,0,0,0,20" />
+    <path d="m12 12 4 4" />
+    <path d="M12,2v10h10" />
   </svg>
 );
