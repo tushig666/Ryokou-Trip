@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "main-hero",
+      "description": "A beautiful, serene landscape view from a high vantage point, overlooking mountains and valleys at sunset.",
+      "imageUrl": "https://picsum.photos/seed/main-hero/1920/1080",
+      "imageHint": "mountain landscape"
+    },
+    {
+      "id": "kyoto-hero",
+      "description": "The iconic Fushimi Inari shrine in Kyoto with its vibrant red torii gates.",
+      "imageUrl": "https://picsum.photos/seed/kyoto-hero/1200/800",
+      "imageHint": "temple japan"
+    },
+    {
+      "id": "amalfi-hero",
+      "description": "A stunning view of the colorful houses perched on the cliffs of the Amalfi Coast.",
+      "imageUrl": "https://picsum.photos/seed/amalfi-hero/1200/800",
+      "imageHint": "italy coast"
+    },
+    {
+      "id": "santorini-hero",
+      "description": "The classic white and blue buildings of Santorini overlooking the Aegean Sea.",
+      "imageUrl": "https://picsum.photos/seed/santorini-hero/1200/800",
+      "imageHint": "greece island"
+    }
+  ]
 }

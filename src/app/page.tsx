@@ -1,3 +1,87 @@
+import { Header } from '@/components/header';
+import { Footer } from '@/components/footer';
+import { PackageCard } from '@/components/package-card';
+import { RecommendationTool } from '@/components/recommendation-tool';
+import { getPackages } from '@/lib/data';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import Image from 'next/image';
+import { Button } from '@/components/ui/button';
+import { ArrowDown } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+
 export default function Home() {
-  return <></>;
+  const packages = getPackages();
+  const heroImage = PlaceHolderImages.find((p) => p.id === 'main-hero');
+
+  return (
+    <div className="flex min-h-screen flex-col">
+      <Header />
+      <main className="flex-1">
+        <section className="relative flex h-[60vh] w-full items-center justify-center text-center text-white md:h-[80vh]">
+          {heroImage && (
+            <Image
+              src={heroImage.imageUrl}
+              alt={heroImage.description}
+              fill
+              className="object-cover"
+              priority
+              data-ai-hint={heroImage.imageHint}
+            />
+          )}
+          <div className="absolute inset-0 bg-black/50" />
+          <div className="relative z-10 mx-auto max-w-4xl p-4">
+            <h1 className="font-headline text-4xl font-bold !leading-tight tracking-tighter md:text-6xl lg:text-7xl">
+              Unforgettable Journeys, Crafted for You
+            </h1>
+            <p className="mx-auto mt-4 max-w-xl text-lg text-white/80">
+              Discover bespoke travel experiences that transcend the ordinary.
+              Your next adventure awaits.
+            </p>
+            <div className="mt-8 flex justify-center">
+              <Button
+                asChild
+                size="lg"
+                className="bg-accent text-accent-foreground hover:bg-accent/90"
+              >
+                <a href="#packages">
+                  Explore Packages <ArrowDown className="ml-2 h-5 w-5" />
+                </a>
+              </Button>
+            </div>
+          </div>
+        </section>
+
+        <section id="recommendations" className="bg-secondary py-16 md:py-24">
+          <div className="container max-w-4xl">
+            <RecommendationTool />
+          </div>
+        </section>
+
+        <section id="packages" className="py-16 md:py-24">
+          <div className="container">
+            <h2 className="mb-4 text-center font-headline text-3xl font-bold md:text-4xl">
+              Curated Travel Packages
+            </h2>
+            <p className="mx-auto mb-12 max-w-2xl text-center text-muted-foreground">
+              Explore our hand-picked selection of luxury travel packages. Use
+              the search below to find your perfect getaway.
+            </p>
+            <div className="mx-auto mb-8 max-w-lg">
+              <Input
+                type="search"
+                placeholder="Search by destination, tag, or name..."
+                className="h-12 text-base"
+              />
+            </div>
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {packages.map((pkg) => (
+                <PackageCard key={pkg.id} packageData={pkg} />
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  );
 }
