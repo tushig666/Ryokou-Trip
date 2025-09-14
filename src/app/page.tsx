@@ -13,6 +13,9 @@ import {
   Briefcase,
   Clock,
   Plane,
+  Star,
+  Users,
+  Utensils,
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import {
@@ -59,6 +62,41 @@ const exampleFlights = [
     to: 'Tokyo (HND)',
     price: 980,
     duration: '11h 20m',
+  },
+];
+
+const exampleHotels = [
+  {
+    name: 'The Ritz-Carlton, Kyoto',
+    location: 'Kyoto, Japan',
+    price: 950,
+    rating: 5,
+    guests: '2 Adults',
+    food: 'Breakfast Included',
+  },
+  {
+    name: 'Le Sirenuse, Positano',
+    location: 'Amalfi Coast, Italy',
+    price: 1800,
+    rating: 5,
+    guests: '2 Adults',
+    food: 'Gourmet Breakfast',
+  },
+  {
+    name: 'Canaves Oia Suites',
+    location: 'Santorini, Greece',
+    price: 1200,
+    rating: 5,
+    guests: '2 Adults',
+    food: 'Champagne Breakfast',
+  },
+  {
+    name: 'Hotel Zen, Tokyo',
+    location: 'Tokyo, Japan',
+    price: 450,
+    rating: 4,
+    guests: '2 Adults, 1 Child',
+    food: 'Family-friendly options',
   },
 ];
 
@@ -195,20 +233,69 @@ export default function Home() {
                 </div>
               </TabsContent>
               <TabsContent value="hotels">
-                <Card className="mt-12">
-                  <CardHeader>
-                    <CardTitle>Hotels</CardTitle>
-                    <CardDescription>
-                      This feature is coming soon!
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <p>
-                      Soon you will be able to book from our curated list of
-                      luxury hotels.
-                    </p>
-                  </CardContent>
-                </Card>
+                <div className="py-12">
+                  <h2 className="mb-4 text-center font-headline text-3xl font-bold md:text-4xl">
+                    Find Your Perfect Stay
+                  </h2>
+                  <p className="mx-auto mb-12 max-w-2xl text-center text-muted-foreground">
+                    From luxury suites to charming boutique hotels, find the
+                    perfect accommodation for your trip.
+                  </p>
+                  <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+                    {exampleHotels.map((hotel, index) => (
+                      <Card
+                        key={index}
+                        className="transition-all duration-300 hover:shadow-lg"
+                      >
+                        <CardHeader>
+                          <div className="flex items-start justify-between">
+                            <div>
+                              <CardTitle className="font-headline text-xl">
+                                {hotel.name}
+                              </CardTitle>
+                              <CardDescription>{hotel.location}</CardDescription>
+                            </div>
+                            <div className="flex items-center gap-1">
+                              <Star className="h-4 w-4 text-yellow-400" />
+                              <span className="font-bold">{hotel.rating}</span>
+                            </div>
+                          </div>
+                        </CardHeader>
+                        <CardContent className="space-y-4 text-sm">
+                          <div className="flex justify-between rounded-lg border p-4">
+                            <div>
+                              <p className="font-semibold">Guests</p>
+                              <p className="text-muted-foreground">
+                                {hotel.guests}
+                              </p>
+                            </div>
+                            <div>
+                              <p className="font-semibold">Food</p>
+                              <p className="text-muted-foreground">
+                                {hotel.food}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="text-right">
+                            <p className="text-muted-foreground">From</p>
+                            <p className="font-headline text-2xl font-bold">
+                              ${hotel.price}
+                              <span className="text-base font-normal">
+                                /night
+                              </span>
+                            </p>
+                          </div>
+                        </CardContent>
+                        <CardFooter>
+                          <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+                            Book Hotel
+                          </Button>
+                        </CardFooter>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
               </TabsContent>
             </Tabs>
           </div>
