@@ -88,6 +88,15 @@ export const translations = {
     'Tokyo, Japan': 'Tokyo, Japan',
     '2 Adults, 1 Child': '2 Adults, 1 Child',
     'Family-friendly options': 'Family-friendly options',
+    'My Trip': 'My Trip',
+    'Your trip is empty': 'Your trip is empty',
+    'Add items to your trip to see them here.': 'Add items to your trip to see them here.',
+    'Explore our packages to get started.': 'Explore our packages to get started.',
+    'My Trip Summary': 'My Trip Summary',
+    'Total Price': 'Total Price',
+    'Proceed to Checkout': 'Proceed to Checkout',
+    'Remove': 'Remove',
+    'Add to Trip': 'Add to Trip',
 
     // Kyoto Zen Gardens & Temples
     'pkg_kyoto_name': 'Kyoto Zen Gardens & Temples',
@@ -390,6 +399,15 @@ export const translations = {
     'Tokyo, Japan': '東京、日本',
     '2 Adults, 1 Child': '大人2名、子供1名',
     'Family-friendly options': '家族向けオプション',
+    'My Trip': 'マイトリップ',
+    'Your trip is empty': 'あなたの旅行は空です',
+    'Add items to your trip to see them here.': 'ここに表示するには、旅行にアイテムを追加してください。',
+    'Explore our packages to get started.': '始めるには、当社のパッケージをご覧ください。',
+    'My Trip Summary': 'マイトリップの概要',
+    'Total Price': '合計金額',
+    'Proceed to Checkout': 'チェックアウトに進む',
+    'Remove': '削除',
+    'Add to Trip': '旅行に追加',
 
     // Kyoto Zen Gardens & Temples
     'pkg_kyoto_name': '京都の禅庭園と寺院',
@@ -566,7 +584,7 @@ export const translations = {
     'pkg_patagonia_exclusion_4': 'チップ',
     'pkg_patagonia_ff_country': 'チリ＆アルゼンチン',
     'pkg_patagonia_ff_language': 'スペイン語',
-    'pkg_patagonia_ff_currency': 'チリペソ（CLP）＆アルゼンチンペсо（ARS）',
+    'pkg_patagonia_ff_currency': 'チリペソ（CLP）＆アルゼンチンペソ（ARS）',
     'pkg_patagonia_ff_best_time': '11月-3月（夏）',
 
     // Tokyo: Neon & Tradition
@@ -692,6 +710,15 @@ export const translations = {
     'Tokyo, Japan': 'Токио, Япон',
     '2 Adults, 1 Child': '2 том хүн, 1 хүүхэд',
     'Family-friendly options': 'Гэр бүлд ээлтэй сонголтууд',
+    'My Trip': 'Миний аялал',
+    'Your trip is empty': 'Таны аялал хоосон байна',
+    'Add items to your trip to see them here.': 'Энд харахын тулд аялалдаа зүйлс нэмнэ үү.',
+    'Explore our packages to get started.': 'Эхлэхийн тулд манай багцуудтай танилцана уу.',
+    'My Trip Summary': 'Миний аяллын хураангуй',
+    'Total Price': 'Нийт үнэ',
+    'Proceed to Checkout': 'Тооцоо хийх',
+    'Remove': 'Устгах',
+    'Add to Trip': 'Аялалд нэмэх',
 
     // Kyoto Zen Gardens & Temples
     'pkg_kyoto_name': 'Киотогийн Зэн цэцэрлэг ба сүмүүд',
@@ -994,6 +1021,15 @@ export const translations = {
     'Tokyo, Japan': '日本, 东京',
     '2 Adults, 1 Child': '2位成人, 1位儿童',
     'Family-friendly options': '家庭友好选项',
+    'My Trip': '我的旅行',
+    'Your trip is empty': '您的旅行是空的',
+    'Add items to your trip to see them here.': '在此处添加项目到您的旅行中以查看它们。',
+    'Explore our packages to get started.': '开始探索我们的套餐。',
+    'My Trip Summary': '我的旅行摘要',
+    'Total Price': '总价',
+    'Proceed to Checkout': '继续结账',
+    'Remove': '删除',
+    'Add to Trip': '添加到旅行',
 
     // Kyoto Zen Gardens & Temples
     'pkg_kyoto_name': '京都禅意花园与寺庙',

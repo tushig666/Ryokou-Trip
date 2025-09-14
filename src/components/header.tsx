@@ -1,4 +1,4 @@
-// src/components/header.tsx
+
 'use client';
 
 import Link from 'next/link';
@@ -16,11 +16,13 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Globe, Menu } from 'lucide-react';
+import { Globe, Menu, ShoppingBag } from 'lucide-react';
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
-import { type TranslationKey } from '@/lib/translations';
+import type { TranslationKey } from '@/lib/translations';
 import { useLanguage, type LanguageOption } from '@/app/language-context';
+import { useTrip } from '@/app/trip-context';
+import { Badge } from './ui/badge';
 
 const languages = [
   { code: 'en', name: 'English' },
@@ -33,8 +35,9 @@ export function Header() {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const { toast } = useToast();
   const { t, setLanguage } = useLanguage();
+  const { tripItems } = useTrip();
 
-  const navLinks: { href: string, labelKey: TranslationKey }[] = [
+  const navLinks: { href: string; labelKey: TranslationKey }[] = [
     { href: '/#packages', labelKey: 'Packages' },
     { href: '/#flights', labelKey: 'Flights' },
     { href: '/#hotels', labelKey: 'Hotels' },
@@ -123,6 +126,20 @@ export function Header() {
 
           {/* Desktop Buttons */}
           <div className="hidden items-center space-x-2 md:flex">
+            <Button variant="ghost" asChild>
+              <Link href="/trip" className="relative">
+                <ShoppingBag />
+                <span className="sr-only">{t('My Trip')}</span>
+                {tripItems.length > 0 && (
+                  <Badge
+                    variant="destructive"
+                    className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full p-0"
+                  >
+                    {tripItems.length}
+                  </Badge>
+                )}
+              </Link>
+            </Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon">

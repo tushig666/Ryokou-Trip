@@ -5,6 +5,7 @@ import * as React from 'react';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { LanguageProvider, useLanguage } from '@/app/language-context';
+import { TripProvider } from '@/app/trip-context';
 
 export default function RootLayout({
   children,
@@ -13,7 +14,9 @@ export default function RootLayout({
 }>) {
   return (
     <LanguageProvider>
-      <AppContent>{children}</AppContent>
+      <TripProvider>
+        <AppContent>{children}</AppContent>
+      </TripProvider>
     </LanguageProvider>
   );
 }

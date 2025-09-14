@@ -10,8 +10,9 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { Calendar, Users } from 'lucide-react';
+import { Calendar, PlusCircle, Users } from 'lucide-react';
 import { useLanguage } from '@/app/language-context';
+import { useTrip } from '@/app/trip-context';
 
 interface BookingPanelProps {
   packageData: Package;
@@ -19,12 +20,14 @@ interface BookingPanelProps {
 
 export function BookingPanel({ packageData }: BookingPanelProps) {
   const { t } = useLanguage();
+  const { addTripItem } = useTrip();
   const { toast } = useToast();
 
-  const handleBooking = () => {
+  const handleAddItem = () => {
+    addTripItem({ ...packageData, type: 'Package' });
     toast({
-      title: 'Feature not available',
-      description: 'Booking functionality is not yet implemented.',
+      title: 'Package Added',
+      description: `${packageData.name} has been added to your trip.`,
     });
   };
 
@@ -55,9 +58,10 @@ export function BookingPanel({ packageData }: BookingPanelProps) {
             <Button
               size="lg"
               className="mt-4 w-full bg-accent text-accent-foreground hover:bg-accent/90"
-              onClick={handleBooking}
+              onClick={handleAddItem}
             >
-              {t('Book This Trip')}
+              <PlusCircle />
+              {t('Add to Trip')}
             </Button>
           </CardContent>
         </Card>
@@ -75,9 +79,10 @@ export function BookingPanel({ packageData }: BookingPanelProps) {
           <Button
             size="lg"
             className="bg-accent text-accent-foreground hover:bg-accent/90"
-            onClick={handleBooking}
+            onClick={handleAddItem}
           >
-            {t('Book Now')}
+            <PlusCircle />
+            {t('Add to Trip')}
           </Button>
         </div>
       </div>

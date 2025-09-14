@@ -17,6 +17,7 @@ import {
   Briefcase,
   Clock,
   Plane,
+  PlusCircle,
   Star,
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
@@ -37,6 +38,8 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { useLanguage } from './language-context';
 import type { TranslationKey } from '@/lib/translations';
+import { useTrip } from './trip-context';
+import { useToast } from '@/hooks/use-toast';
 
 const exampleFlights: {
   airline: TranslationKey;
@@ -124,8 +127,21 @@ const exampleHotels: {
 
 export default function Home() {
   const { t } = useLanguage();
+  const { addTripItem } = useTrip();
+  const { toast } = useToast();
   const packages = getPackages(t);
   const heroImage = PlaceHolderImages.find((p) => p.id === 'main-hero');
+
+  const handleAddItem = (
+    item: any,
+    type: 'Flight' | 'Hotel' | 'Package'
+  ) => {
+    addTripItem({ ...item, type });
+    toast({
+      title: `${type} Added`,
+      description: `${item.name || item.airline} has been added to your trip.`,
+    });
+  };
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -243,8 +259,17 @@ export default function Home() {
                           </div>
                         </CardContent>
                         <CardFooter>
-                          <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
-                            {t('Book Flight')}
+                          <Button
+                            className="w-full bg-accent text-accent-foreground hover:bg-accent/90"
+                            onClick={() =>
+                              handleAddItem(
+                                { ...flight, id: `${flight.airline}-${index}` },
+                                'Flight'
+                              )
+                            }
+                          >
+                            <PlusCircle />
+                            {t('Add to Trip')}
                           </Button>
                         </CardFooter>
                       </Card>
@@ -326,8 +351,12 @@ export default function Home() {
                             </div>
                           </CardContent>
                           <CardFooter className="p-6 pt-0">
-                            <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
-                              {t('Book Hotel')}
+                            <Button
+                              className="w-full bg-accent text-accent-foreground hover:bg-accent/90"
+                              onClick={() => handleAddItem(hotel, 'Hotel')}
+                            >
+                              <PlusCircle />
+                              {t('Add to Trip')}
                             </Button>
                           </CardFooter>
                         </Card>

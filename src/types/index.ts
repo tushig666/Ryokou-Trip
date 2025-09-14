@@ -1,3 +1,6 @@
+
+import { type TranslationKey } from "@/lib/translations";
+
 export type ItineraryItem = {
   day: number;
   title: string;
@@ -25,4 +28,22 @@ export type Package = {
   exclusions: string[];
   tags: string[];
   fastFacts: FastFacts;
+};
+
+export type Hotel = {
+  id: string;
+  name: TranslationKey;
+  location: TranslationKey;
+  price: number;
+  rating: number;
+  guests: TranslationKey;
+  food: TranslationKey;
+};
+
+export type Flight = {
+  airline: TranslationKey;
+  from: TranslationKey;
+  to: TranslationKey;
+  price: number;
+  duration: string;
 };
