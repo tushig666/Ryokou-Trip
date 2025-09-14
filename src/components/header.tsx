@@ -18,6 +18,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Globe, Menu } from 'lucide-react';
 import { useState } from 'react';
+import { useToast } from '@/hooks/use-toast';
 
 const navLinks = [
   { href: '/#packages', label: 'Packages' },
@@ -35,6 +36,16 @@ const languages = [
 
 export function Header() {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const [selectedLanguage, setSelectedLanguage] = useState(languages[0]);
+  const { toast } = useToast();
+
+  const handleLanguageChange = (language: { code: string; name: string }) => {
+    setSelectedLanguage(language);
+    toast({
+      title: 'Language Changed',
+      description: `Language set to ${language.name}.`,
+    });
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -119,7 +130,10 @@ export function Header() {
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 {languages.map((lang) => (
-                  <DropdownMenuItem key={lang.code}>
+                  <DropdownMenuItem
+                    key={lang.code}
+                    onClick={() => handleLanguageChange(lang)}
+                  >
                     {lang.name}
                   </DropdownMenuItem>
                 ))}
